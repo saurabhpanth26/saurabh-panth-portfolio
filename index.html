@@ -233,7 +233,7 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 .fd-row{display:flex;align-items:center}
 .fd-n{flex:1 1 0;min-width:0;border:1.5px solid var(--c);border-radius:12px;padding:11px 8px;text-align:center;background:color-mix(in srgb,var(--c) 8%,#0c0f24);box-shadow:0 0 22px color-mix(in srgb,var(--c) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .2s,box-shadow .2s}
 .fd-n:hover{transform:translateY(-2px);box-shadow:0 0 30px color-mix(in srgb,var(--c) 34%,transparent)}
-.fd-n b{display:block;font:600 13.5px/1.25 Inter,sans-serif;color:#eef0ff}
+.fd-ic{display:flex;justify-content:center;gap:6px;margin:2px auto 8px}.fd-ic img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:transform .25s}.fd-n:hover .fd-ic img{transform:scale(1.12)}.fd-stack .fd-ic{margin-bottom:5px}.fd-stack .fd-ic img{width:26px;height:26px}.fd-n b{display:block;font:600 13.5px/1.25 Inter,sans-serif;color:#eef0ff}
 .fd-n small{display:block;font-size:11.5px;line-height:1.35;color:#a2a4b8;margin-top:3px}
 .fd-stack{flex:1 1 0;min-width:0;display:grid;gap:16px;position:relative;margin-right:12px}
 .fd-stack .fd-n{flex:none}
@@ -246,7 +246,7 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 .fd-loop::before{content:"";position:absolute;left:-6px;top:-2px;border:5px solid transparent;border-bottom:8px solid #9aa3d8;border-top:0}
 .fd-loop i{position:absolute;bottom:-4px;width:7px;height:7px;border-radius:50%;background:#4fd18b;box-shadow:0 0 8px #4fd18b;animation:fdback 5s linear infinite}
 @keyframes fdback{from{left:100%}to{left:0}}
-.fd-loop b{position:absolute;right:-1.5px;bottom:100%;border-right:1.5px dashed var(--wire)}.fd-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:#0a0c1b;color:#b8bcd8;font-size:12.5px;white-space:nowrap}
+.fd-loop b{position:absolute;right:-1.5px;bottom:100%;border-right:1.5px dashed var(--wire)}.fd-loop span img{width:16px;height:16px;vertical-align:-3px;margin-right:6px;border-radius:3px}.fd-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:#0a0c1b;color:#b8bcd8;font-size:12.5px;white-space:nowrap}
 .fd-note{display:none;margin:14px 0 0;color:#b8bcd8;font-size:13px}
 @media(max-width:760px){.proj dl{grid-template-columns:minmax(0,1fr);gap:14px}.fd{padding:20px 16px}.fd-row{flex-direction:column;align-items:stretch}.fd-n,.fd-stack{flex:none}.fd-stack{margin:0}.fd-stack::after{display:none}
 .fd-a{flex:0 0 22px;width:2px;height:22px;align-self:center}.fd-a::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid #9aa3d8;border-bottom:0}.fd-a i{animation:none;display:none}
@@ -477,36 +477,36 @@ const projects = [
     b: 'An EKS platform provisioned with Terraform and Helm; ArgoCD GitOps with automated sync and rollback; NGINX Ingress, Route 53 and Cert Manager for TLS; HPA, PDBs and resource quotas; Prometheus/Grafana observability.',
     w: 'Every change goes through Git, rolls back automatically and scales under load without manual intervention.',
     loop: 'alerts and drift flow back into Git, so every fix is a commit',
-    n: [[['GitHub Actions', 'build · test · push image', 'ci'], ['Terraform', 'EKS · VPC · IAM', 'iac']],
-        ['Helm', 'versioned charts', 'iac'], ['ArgoCD', 'auto-sync · rollback', 'ci'], ['Amazon EKS', 'HPA · PDB · quotas', 'run'],
-        ['NGINX Ingress', 'Route 53 · cert-manager', 'edge'], ['Prometheus · Grafana', 'alerts · New Relic', 'obs']] },
+    n: [[['GitHub Actions', 'build · test · push image', 'ci', 'githubactions'], ['Terraform', 'EKS · VPC · IAM', 'iac', 'terraform']],
+        ['Helm', 'versioned charts', 'iac', 'helm'], ['ArgoCD', 'auto-sync · rollback', 'ci', 'argocd'], ['Amazon EKS', 'HPA · PDB · quotas', 'run', 'eks'],
+        ['NGINX Ingress', 'Route 53 · cert-manager', 'edge', 'nginx'], ['Prometheus · Grafana', 'alerts · New Relic', 'obs', 'prometheus+grafana']] },
   { t: 'DevSecOps CI/CD platform',
     c: 'Commit → scan → build → sign off → deploy → attack-test, with security as a gate',
     p: 'Container releases shipped without consistent security checks, so vulnerabilities could reach production.',
     b: 'End-to-end pipelines for containerised apps on Kubernetes with Gitleaks, SonarQube and Trivy gates, automated SBOM generation and post-deployment OWASP ZAP testing.',
     w: 'Security becomes a gate, not a review — vulnerable builds are blocked before they deploy.',
     loop: 'a failed gate blocks the release and sends findings back to the PR',
-    n: [['Commit', 'git push · PR', 'ci'], [['Gitleaks', 'secret scanning', 'sec'], ['SonarQube', 'quality gate', 'sec']],
-        ['Docker + Trivy', 'image CVE scan', 'sec'], ['SBOM', 'generated per build', 'iac'], ['Kubernetes', 'rolling deploy', 'run'],
-        ['OWASP ZAP', 'post-deploy DAST', 'obs']] },
+    n: [['Commit', 'git push · PR', 'ci', 'git'], [['Gitleaks', 'secret scanning', 'sec', 'gitleaks'], ['SonarQube', 'quality gate', 'sec', 'sonarqube']],
+        ['Docker + Trivy', 'image CVE scan', 'sec', 'docker+trivy'], ['SBOM', 'generated per build', 'iac', 'sbom'], ['Kubernetes', 'rolling deploy', 'run', 'kubernetes'],
+        ['OWASP ZAP', 'post-deploy DAST', 'obs', 'owasp']] },
   { t: 'Cloud infrastructure automation & serverless',
     c: 'Accounts → edge → API → compute → data, provisioned as code and watched end to end',
     p: 'Multiple environments and AWS accounts were hard to keep consistent and secure.',
     b: 'Multi-environment AWS provisioning with Terraform/Terragrunt; secure multi-account setup with Organizations, SSO and RBAC; a Lambda + API Gateway backend microservice; GuardDuty, Security Hub and VPC Flow Logs monitoring.',
     w: 'Reusable, drift-free infrastructure across environments, with threats and misconfigurations surfaced automatically.',
-    loop: 'GuardDuty · Security Hub · VPC Flow Logs feed fixes back into Terragrunt',
-    n: [[['Terragrunt', 'dev · stage · prod', 'iac'], ['Organizations + SSO', 'accounts · RBAC', 'sec']],
-        ['CloudFront', 'CDN · TLS', 'edge'], ['API Gateway', 'auth · throttling', 'edge'], ['AWS Lambda', 'backend microservice', 'run'],
-        ['Amazon RDS', 'Multi-AZ', 'run']] },
+    loop: 'GuardDuty · Security Hub · VPC Flow Logs feed fixes back into Terragrunt', loopIc: ['guardduty', 'securityhub'],
+    n: [[['Terragrunt', 'dev · stage · prod', 'iac', 'terragrunt'], ['Organizations + SSO', 'accounts · RBAC', 'sec', 'organizations']],
+        ['CloudFront', 'CDN · TLS', 'edge', 'cloudfront'], ['API Gateway', 'auth · throttling', 'edge', 'apigateway'], ['AWS Lambda', 'backend microservice', 'run', 'lambda'],
+        ['Amazon RDS', 'Multi-AZ', 'run', 'rds']] },
 ];
 const FD = { ci: '#7f8bff', iac: '#b48cff', sec: '#ff5c7a', run: '#4fd18b', edge: '#4cc9f0', obs: '#ff8a4c' };
 projects.forEach(p => p.f = p.n.flatMap(x => Array.isArray(x[0]) ? x.map(y => y[0]) : [x[0]]));
-const fdNode = ([t, sub, k]) => `<div class="fd-n" style="--c:${FD[k]}"><b>${t}</b><small>${sub}</small></div>`;
+const fdNode = ([t, sub, k, lg]) => `<div class="fd-n" style="--c:${FD[k]}">${lg ? `<span class="fd-ic">${lg.split('+').map(x => `<img src="logos/${x}.svg" alt="" width="30" height="30" loading="lazy">`).join('')}</span>` : ''}<b>${t}</b><small>${sub}</small></div>`;
 $('#projects').innerHTML = projects.map(p => `<article class="panel proj">
   <div><h3>${p.t}</h3><p class="cap2">${p.c}</p></div>
   <div class="fd" role="img" aria-label="Flow: ${p.f.join(', then ')}. Loop: ${p.loop}.">
     <div class="fd-row">${p.n.map((x, i) => (i ? `<span class="fd-a" style="--k:${i}"><i></i></span>` : '') + (Array.isArray(x[0]) ? `<div class="fd-stack">${x.map(fdNode).join('')}</div>` : fdNode(x))).join('')}</div>
-    <div class="fd-loop"><b></b><i></i><span>${p.loop}</span></div>
+    <div class="fd-loop"><b></b><i></i><span>${(p.loopIc || []).map(x => `<img src="logos/${x}.svg" alt="" width="16" height="16">`).join('')}${p.loop}</span></div>
     <p class="fd-note">↺ ${p.loop}</p>
   </div>
   <dl><div><dt>The problem</dt><dd>${p.p}</dd></div><div><dt>What I built</dt><dd>${p.b}</dd></div><div><dt>Why it matters</dt><dd>${p.w}</dd></div></dl>
