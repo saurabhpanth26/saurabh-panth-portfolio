@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saurabh Panth · DevOps</title>
 <meta name="description" content="Saurabh Panth — Sr DevOps Engineer (AWS). CI/CD, Kubernetes, Terraform, DevSecOps. Open to remote roles.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png" sizes="180x180"><link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#090b16">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -70,8 +72,8 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-rad
 .stat{border-top:3px solid var(--acc);padding:18px 4px 4px}.stat .n{font:500 clamp(40px,5vw,54px)/1 Spectral,serif}.stat p{margin:8px 0 0;color:var(--mute)}
 /* projects */
 .projects{display:grid;gap:20px}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.proj dl{margin:14px 0 0;display:grid;gap:10px}.proj dt{font-weight:600;font-size:14px}.proj dd{margin:0;color:var(--mute)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.proj .cap2{margin:6px 0 0;color:var(--mute);font-size:15px}
+.proj dl{margin:4px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.proj dl>div{display:grid;gap:4px;align-content:start}.proj dt{font-weight:600;font-size:14px}.proj dd{margin:0;color:var(--mute)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:16px;border-radius:12px;background:var(--bg2);border:1px dashed var(--line)}
 .flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:500;box-shadow:inset 0 -2px 0 var(--line)}
 .flow em{font-style:normal;color:var(--acc);font-weight:600}
@@ -225,6 +227,31 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 @keyframes bdtilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
 @keyframes bdled{50%{opacity:.2}}
 @media(prefers-reduced-motion:reduce){.buddy .bd-head,.bd-eye,.bd-led{animation:none}.bd-pu{transition:none}}
+
+/* project flow diagrams */
+.fd{--wire:#4a5185;position:relative;padding:30px 24px 78px;border-radius:14px;background:radial-gradient(120% 120% at 50% 0%,#11153a,#090b18 70%);border:1px solid #232850;overflow:hidden}
+.fd-row{display:flex;align-items:center}
+.fd-n{flex:1 1 0;min-width:0;border:1.5px solid var(--c);border-radius:12px;padding:11px 8px;text-align:center;background:color-mix(in srgb,var(--c) 8%,#0c0f24);box-shadow:0 0 22px color-mix(in srgb,var(--c) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .2s,box-shadow .2s}
+.fd-n:hover{transform:translateY(-2px);box-shadow:0 0 30px color-mix(in srgb,var(--c) 34%,transparent)}
+.fd-n b{display:block;font:600 13.5px/1.25 Inter,sans-serif;color:#eef0ff}
+.fd-n small{display:block;font-size:11.5px;line-height:1.35;color:#a2a4b8;margin-top:3px}
+.fd-stack{flex:1 1 0;min-width:0;display:grid;gap:16px;position:relative;margin-right:12px}
+.fd-stack .fd-n{flex:none}
+.fd-stack::after{content:"";position:absolute;right:-12px;top:25%;bottom:25%;width:12px;border:2px solid var(--wire);border-left:0;border-radius:0 12px 12px 0}
+.fd-a{flex:0 0 30px;height:2px;background:var(--wire);position:relative}
+.fd-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #9aa3d8;border-right:0}
+.fd-a i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#58a6ff;box-shadow:0 0 8px #58a6ff;animation:fdgo 2.4s linear infinite;animation-delay:calc(var(--k) * .35s)}
+@keyframes fdgo{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.fd-loop{position:absolute;bottom:26px;border:1.5px dashed var(--wire);border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
+.fd-loop::before{content:"";position:absolute;left:-6px;top:-2px;border:5px solid transparent;border-bottom:8px solid #9aa3d8;border-top:0}
+.fd-loop i{position:absolute;bottom:-4px;width:7px;height:7px;border-radius:50%;background:#4fd18b;box-shadow:0 0 8px #4fd18b;animation:fdback 5s linear infinite}
+@keyframes fdback{from{left:100%}to{left:0}}
+.fd-loop b{position:absolute;right:-1.5px;bottom:100%;border-right:1.5px dashed var(--wire)}.fd-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 10px;background:#0a0c1b;color:#b8bcd8;font-size:12.5px;white-space:nowrap}
+.fd-note{display:none;margin:14px 0 0;color:#b8bcd8;font-size:13px}
+@media(max-width:760px){.proj dl{grid-template-columns:minmax(0,1fr);gap:14px}.fd{padding:20px 16px}.fd-row{flex-direction:column;align-items:stretch}.fd-n,.fd-stack{flex:none}.fd-stack{margin:0}.fd-stack::after{display:none}
+.fd-a{flex:0 0 22px;width:2px;height:22px;align-self:center}.fd-a::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid #9aa3d8;border-bottom:0}.fd-a i{animation:none;display:none}
+.fd-loop{display:none}.fd-note{display:block}}
+@media(prefers-reduced-motion:reduce){.fd-a i,.fd-loop i{animation:none;display:none}.fd-n{transition:none}}
 </style>
 </head>
 <body>
@@ -445,25 +472,60 @@ $('#runBtn').addEventListener('click', runPipe);
 /* projects */
 const projects = [
   { t: 'Kubernetes platform & GitOps automation',
+    c: 'Build → provision → sync → serve → observe, as one GitOps loop',
     p: 'Teams needed a production-ready Kubernetes platform where deployments are repeatable, reversible and observable.',
     b: 'An EKS platform provisioned with Terraform and Helm; ArgoCD GitOps with automated sync and rollback; NGINX Ingress, Route 53 and Cert Manager for TLS; HPA, PDBs and resource quotas; Prometheus/Grafana observability.',
     w: 'Every change goes through Git, rolls back automatically and scales under load without manual intervention.',
-    f: ['GitHub Actions', 'Terraform', 'EKS', 'Helm', 'ArgoCD', 'NGINX Ingress', 'Prometheus · Grafana · New Relic'] },
+    loop: 'alerts and drift flow back into Git, so every fix is a commit',
+    n: [[['GitHub Actions', 'build · test · push image', 'ci'], ['Terraform', 'EKS · VPC · IAM', 'iac']],
+        ['Helm', 'versioned charts', 'iac'], ['ArgoCD', 'auto-sync · rollback', 'ci'], ['Amazon EKS', 'HPA · PDB · quotas', 'run'],
+        ['NGINX Ingress', 'Route 53 · cert-manager', 'edge'], ['Prometheus · Grafana', 'alerts · New Relic', 'obs']] },
   { t: 'DevSecOps CI/CD platform',
+    c: 'Commit → scan → build → sign off → deploy → attack-test, with security as a gate',
     p: 'Container releases shipped without consistent security checks, so vulnerabilities could reach production.',
     b: 'End-to-end pipelines for containerised apps on Kubernetes with Gitleaks, SonarQube and Trivy gates, automated SBOM generation and post-deployment OWASP ZAP testing.',
     w: 'Security becomes a gate, not a review — vulnerable builds are blocked before they deploy.',
-    f: ['Commit', 'Gitleaks', 'SonarQube', 'Docker + Trivy', 'SBOM', 'Kubernetes', 'OWASP ZAP'] },
+    loop: 'a failed gate blocks the release and sends findings back to the PR',
+    n: [['Commit', 'git push · PR', 'ci'], [['Gitleaks', 'secret scanning', 'sec'], ['SonarQube', 'quality gate', 'sec']],
+        ['Docker + Trivy', 'image CVE scan', 'sec'], ['SBOM', 'generated per build', 'iac'], ['Kubernetes', 'rolling deploy', 'run'],
+        ['OWASP ZAP', 'post-deploy DAST', 'obs']] },
   { t: 'Cloud infrastructure automation & serverless',
+    c: 'Accounts → edge → API → compute → data, provisioned as code and watched end to end',
     p: 'Multiple environments and AWS accounts were hard to keep consistent and secure.',
     b: 'Multi-environment AWS provisioning with Terraform/Terragrunt; secure multi-account setup with Organizations, SSO and RBAC; a Lambda + API Gateway backend microservice; GuardDuty, Security Hub and VPC Flow Logs monitoring.',
     w: 'Reusable, drift-free infrastructure across environments, with threats and misconfigurations surfaced automatically.',
-    f: ['Terragrunt', 'AWS Organizations + SSO', 'CloudFront', 'API Gateway', 'Lambda', 'RDS', 'GuardDuty · Security Hub'] },
+    loop: 'GuardDuty · Security Hub · VPC Flow Logs feed fixes back into Terragrunt',
+    n: [[['Terragrunt', 'dev · stage · prod', 'iac'], ['Organizations + SSO', 'accounts · RBAC', 'sec']],
+        ['CloudFront', 'CDN · TLS', 'edge'], ['API Gateway', 'auth · throttling', 'edge'], ['AWS Lambda', 'backend microservice', 'run'],
+        ['Amazon RDS', 'Multi-AZ', 'run']] },
 ];
+const FD = { ci: '#7f8bff', iac: '#b48cff', sec: '#ff5c7a', run: '#4fd18b', edge: '#4cc9f0', obs: '#ff8a4c' };
+projects.forEach(p => p.f = p.n.flatMap(x => Array.isArray(x[0]) ? x.map(y => y[0]) : [x[0]]));
+const fdNode = ([t, sub, k]) => `<div class="fd-n" style="--c:${FD[k]}"><b>${t}</b><small>${sub}</small></div>`;
 $('#projects').innerHTML = projects.map(p => `<article class="panel proj">
-  <div><h3>${p.t}</h3><dl><dt>The problem</dt><dd>${p.p}</dd><dt>What I built</dt><dd>${p.b}</dd><dt>Why it matters</dt><dd>${p.w}</dd></dl></div>
-  <div><div class="flow">${p.f.map(x => `<span>${x}</span>`).join('<em>→</em>')}</div><p class="cap">Flow: ${p.f[0]} to ${p.f[p.f.length - 1]}</p></div>
+  <div><h3>${p.t}</h3><p class="cap2">${p.c}</p></div>
+  <div class="fd" role="img" aria-label="Flow: ${p.f.join(', then ')}. Loop: ${p.loop}.">
+    <div class="fd-row">${p.n.map((x, i) => (i ? `<span class="fd-a" style="--k:${i}"><i></i></span>` : '') + (Array.isArray(x[0]) ? `<div class="fd-stack">${x.map(fdNode).join('')}</div>` : fdNode(x))).join('')}</div>
+    <div class="fd-loop"><b></b><i></i><span>${p.loop}</span></div>
+    <p class="fd-note">↺ ${p.loop}</p>
+  </div>
+  <dl><div><dt>The problem</dt><dd>${p.p}</dd></div><div><dt>What I built</dt><dd>${p.b}</dd></div><div><dt>Why it matters</dt><dd>${p.w}</dd></div></dl>
 </article>`).join('');
+// place each dashed loop from the last node back to the bottom of the first column
+function placeLoops() {
+  document.querySelectorAll('.fd').forEach(fd => {
+    const loop = fd.querySelector('.fd-loop'), row = fd.querySelector('.fd-row');
+    if (getComputedStyle(loop).display === 'none') return;
+    const first = row.firstElementChild, a = (first.classList.contains('fd-stack') ? first.lastElementChild : first).getBoundingClientRect();
+    const b = row.lastElementChild.getBoundingClientRect(), f = fd.getBoundingClientRect(), bottom = 26;
+    loop.style.left = (a.left + a.width / 2 - f.left) + 'px';
+    loop.style.width = (b.left + b.width / 2 - a.left - a.width / 2) + 'px';
+    loop.style.top = (a.bottom - f.top + 6) + 'px';
+    loop.style.bottom = bottom + 'px';
+    loop.querySelector('b').style.height = Math.max(0, a.bottom - b.bottom) + 'px';
+  });
+}
+placeLoops(); addEventListener('resize', placeLoops); (document.fonts ? document.fonts.ready : Promise.resolve()).then(placeLoops);
 
 /* skills */
 const skills = {
