@@ -53,13 +53,6 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-rad
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .phead span{font-size:14px;color:var(--mute)}
-.pipe{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
-.pipe li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);transition:background .3s,border-color .3s}
-.pipe .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;color:var(--mute);box-shadow:inset 0 -3px 0 var(--line)}
-.pipe b{font-weight:600;display:block;font-size:15px}.pipe small{color:var(--mute);font-size:13px}
-.pipe .st{font:13px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
-.pipe li.run{border-color:var(--acc);background:var(--accbg)}.pipe li.run .st{color:var(--acc)}
-.pipe li.done .dot{background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}.pipe li.done .st{color:var(--ok)}
 .term{background:var(--term);color:var(--termink);border-radius:16px;font:14px/1.55 "JetBrains Mono",monospace;display:flex;flex-direction:column;min-height:420px;box-shadow:0 12px 40px rgba(11,13,28,.35);overflow:hidden}
 .tbar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid #1e2240;color:#8d93c9;font-size:13px}.tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.tbar i+i{background:#febc2e}.tbar i+i+i{background:#28c840;margin-right:8px}
 .tout{flex:1;padding:14px;overflow-y:auto;max-height:440px;white-space:pre-wrap;word-break:break-word}
@@ -237,14 +230,11 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 .tk{display:inline-flex;gap:42px;padding:11px 0;animation:tick 60s linear infinite}.tk b{color:#4fd18b;font-weight:500}
 @keyframes tick{to{transform:translateX(-50%)}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
-.pipe li.done .dot{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.15)}}
-.pipe::before{content:"";position:absolute;left:29px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--ok) var(--pg,0%),var(--line) var(--pg,0%));z-index:0;transition:--pg .4s}
-.pipe li{position:relative;z-index:1}
 .status i{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 0%,transparent)}}
 .cursor::after{content:"▋";animation:blink 1s steps(1) infinite;color:#7f8bff}@keyframes blink{50%{opacity:0}}
 @media(max-width:900px){.stage-wrap,.proj,.contact{grid-template-columns:minmax(0,1fr)}.links{display:none}}
-@media(max-width:600px){.clockbar{grid-template-columns:minmax(0,1fr);gap:18px}.pipe li{grid-template-columns:32px minmax(0,1fr)}.pipe .st{grid-column:2}.term{min-height:360px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pipe li{transition:none}.tk,.status i,.pipe li.done .dot,.av::before{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:600px){.clockbar{grid-template-columns:minmax(0,1fr);gap:18px}.term{min-height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tk,.status i,.av::before{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 
 /* illustrated avatar */
 .buddy{position:absolute;right:34px;bottom:calc(100% - 14px);width:190px;pointer-events:none}
@@ -338,7 +328,41 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 .rev .src{display:flex;align-items:center;gap:7px}.rev .src b{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:9px;background:#14a800;color:#fff}
 .rdots{display:flex;justify-content:center;gap:7px;margin-top:6px}.rdots i{width:7px;height:7px;border-radius:99px;background:#2c3366;transition:width .3s,background .3s}.rdots i.on{width:22px;background:#14a800}
 @media(max-width:1000px){.upbar{grid-template-columns:200px minmax(0,1fr)}.uptraits{grid-column:1/-1}}
-@media(max-width:640px){.upbar{grid-template-columns:minmax(0,1fr);padding:16px}.tr{grid-template-columns:120px minmax(0,1fr) 26px}@media(prefers-reduced-motion:reduce){.rg-fg{transition:none;stroke-dashoffset:0}.rev,.upstats div{transition:none}}
+@media(max-width:640px){.upbar{grid-template-columns:minmax(0,1fr);padding:16px}.tr{grid-template-columns:120px minmax(0,1fr) 26px}.revs-wrap{-webkit-mask:none;mask:none}}
+@media(prefers-reduced-motion:reduce){.rg-fg{transition:none;stroke-dashoffset:0}.rev,.upstats div{transition:none}}
+
+/* release pipeline */
+.pl{position:relative;overflow:hidden;background:radial-gradient(100% 60% at 100% 0%,rgba(127,139,255,.14),transparent 60%),rgba(12,14,30,.9)!important;border-color:#262c5a!important}
+.pl .phead{align-items:flex-start;margin-bottom:12px}.pl .phead h3{margin-bottom:6px}
+.pl-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pl-meta>span{font:12px "JetBrains Mono",monospace!important;color:#a2a4b8!important;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid #262a44}
+.pl-st{display:inline-flex;align-items:center;gap:6px}.pl-st i{width:7px;height:7px;border-radius:50%;background:#6b6f8e}.pl-st em{font-style:normal}
+.pl-st.run{color:#a9b2ff!important;border-color:#3b43a0!important}.pl-st.run i{background:#7f8bff;animation:plblink 1s infinite}
+.pl-st.ok{color:#4fd18b!important;border-color:rgba(79,209,139,.4)!important;background:rgba(79,209,139,.1)!important}.pl-st.ok i{background:#4fd18b;box-shadow:0 0 8px #4fd18b}
+@keyframes plblink{50%{opacity:.25}}
+.pl-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin:0 0 14px}.pl-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7f8bff,#4cc9f0,#4fd18b);box-shadow:0 0 12px rgba(79,209,139,.7);transition:width .45s ease}
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.pipe::before{content:"";position:absolute;left:31px;top:24px;bottom:24px;width:2px;border-radius:2px;background:linear-gradient(#4fd18b var(--pg,0%),#262a44 var(--pg,0%));transition:--pg .4s}
+.pipe li{position:relative;z-index:1;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:13px;border:1px solid #232850;background:rgba(255,255,255,.025);transition:background .3s,border-color .3s,transform .25s,box-shadow .3s;overflow:hidden}
+.pipe li:hover{transform:translateX(3px);border-color:color-mix(in srgb,var(--c) 45%,#232850)}
+.pipe .dot{position:relative;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#0d1024;border:1px solid #2a2f55;transition:border-color .3s,box-shadow .3s,filter .3s;filter:grayscale(.7) brightness(.75)}
+.pipe .dot img{width:24px;height:24px;object-fit:contain}.pipe .dot .d2{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;padding:2px;border-radius:6px;background:#0d1024;border:1px solid #2a2f55}
+.pipe .dot u{position:absolute;right:-6px;top:-6px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:10px;font-weight:700;color:#06140c;background:#4fd18b;box-shadow:0 0 0 2px #0c0f22;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pipe .pt{display:grid}.pipe b{font-weight:600;font-size:15px;color:#eef0ff}.pipe small{color:var(--mute);font-size:13px}
+.pipe code{display:block;max-height:0;opacity:0;overflow:hidden;font:12px "JetBrains Mono",monospace;color:#4fd18b;transition:max-height .35s,opacity .35s,margin .35s}
+.pipe .st{font:12.5px "JetBrains Mono",monospace;color:#6b6f8e;white-space:nowrap;padding:3px 9px;border-radius:99px;border:1px solid #262a44}
+.pipe li.run{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,rgba(12,14,30,.9));box-shadow:0 0 24px -8px var(--c)}
+.pipe li.run::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--c) 18%,transparent) 50%,transparent 70%);animation:plsweep 1s linear infinite;pointer-events:none}
+@keyframes plsweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pipe li.run .dot{filter:none;border-color:var(--c)}.pipe li.run .dot::before{content:"";position:absolute;inset:-4px;border-radius:14px;border:2px solid transparent;border-top-color:var(--c);border-right-color:var(--c);animation:plspin .7s linear infinite}
+@keyframes plspin{to{transform:rotate(360deg)}}
+.pipe li.run .st{color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.pipe li.done{border-color:rgba(79,209,139,.28);background:linear-gradient(90deg,rgba(79,209,139,.07),rgba(255,255,255,.02) 60%)}
+.pipe li.done .dot{filter:none;border-color:rgba(79,209,139,.5);box-shadow:0 0 14px -4px rgba(79,209,139,.7)}.pipe li.done .dot u{transform:scale(1)}
+.pipe li.done code{max-height:20px;opacity:1;margin-top:3px}
+.pipe li.done .st{color:#4fd18b;border-color:rgba(79,209,139,.4);background:rgba(79,209,139,.08)}
+#pipeCap b{color:#4fd18b;font-weight:600}
+@media(max-width:600px){.pipe li{grid-template-columns:40px minmax(0,1fr)}.pipe .st{grid-column:2;justify-self:start}.pipe code{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.pipe li,.pipe .dot,.pipe .dot u,.pipe code,.pl-bar i{transition:none}.pipe li.run::after,.pipe li.run .dot::before,.pl-st.run i{animation:none}}
 </style>
 </head>
 <body>
@@ -373,8 +397,9 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
     <div class="lg"><span><i style="background:#4cc9f0"></i>user traffic</span><span><i style="background:#b48cff"></i>deploys</span><span><i style="background:#ff5c7a"></i>blocked CVE</span><span><i style="background:#ff8a4c"></i>telemetry</span><span><i style="background:#9b6bff"></i>terraform</span></div>
     <div id="hudlog"></div></aside>
   <div class="stage-wrap">
-    <div class="panel">
-      <div class="phead"><h3>How I ship a release</h3><button class="btn pri" id="runBtn">▶ Run pipeline</button></div>
+    <div class="panel pl">
+      <div class="phead"><div><h3>How I ship a release</h3><div class="pl-meta"><span class="pl-st" id="plSt"><i></i><em>idle</em></span><span>⎇ main</span><span id="plT">0.0s</span></div></div><button class="btn pri" id="runBtn">▶ Run pipeline</button></div>
+      <div class="pl-bar"><i id="plBar"></i></div>
       <ol class="pipe" id="pipe"></ol>
       <p class="cap" id="pipeCap">The DevSecOps pipeline I build for containerised apps — press run to watch every gate pass.</p>
     </div>
@@ -543,30 +568,39 @@ $('#yr').textContent = new Date().getFullYear();
 
 /* pipeline */
 const stages = [
-  ['git', 'Commit & merge review', 'GitLab / GitHub merge request'],
-  ['key', 'Gitleaks', 'Secret scanning blocks leaked credentials'],
-  ['qa', 'SonarQube', 'Code quality and coverage gate'],
-  ['img', 'Docker build + Trivy', 'Image vulnerability scan and SBOM'],
-  ['tf', 'Terraform / Terragrunt', 'Plan and apply infrastructure changes'],
-  ['k8s', 'ArgoCD → EKS', 'GitOps sync with automated rollback'],
-  ['zap', 'OWASP ZAP', 'Post-deployment security test'],
-  ['obs', 'Prometheus + Grafana', 'Dashboards, alerts and on-call'],
+  ['git', 'Commit & merge review', 'GitLab / GitHub merge request', 'merge request approved', '#7f8bff'],
+  ['gitleaks', 'Gitleaks', 'Secret scanning blocks leaked credentials', 'no secrets found', '#ff5c7a'],
+  ['sonarqube', 'SonarQube', 'Code quality and coverage gate', 'quality gate passed', '#ff5c7a'],
+  ['docker+trivy', 'Docker build + Trivy', 'Image vulnerability scan and SBOM', '0 critical vulnerabilities · SBOM attached', '#4cc9f0'],
+  ['terraform+terragrunt', 'Terraform / Terragrunt', 'Plan and apply infrastructure changes', 'plan: no drift detected', '#b48cff'],
+  ['argocd+eks', 'ArgoCD → EKS', 'GitOps sync with automated rollback', 'app synced · healthy', '#4fd18b'],
+  ['owasp', 'OWASP ZAP', 'Post-deployment security test', 'no high-risk alerts', '#ff8a4c'],
+  ['prometheus+grafana', 'Prometheus + Grafana', 'Dashboards, alerts and on-call', 'dashboards live · alerts armed', '#ff8a4c'],
 ];
 const pipe = $('#pipe');
-pipe.innerHTML = stages.map((s, i) => `<li id="st${i}"><span class="dot">${s[0]}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="st">queued</span></li>`).join('');
+pipe.innerHTML = stages.map(([ic, t, d, res, c], i) => { const [a, b] = ic.split('+');
+  return `<li id="st${i}" style="--c:${c}"><span class="dot"><img src="logos/${a}.svg" alt="" width="24" height="24">${b ? `<img class="d2" src="logos/${b}.svg" alt="" width="16" height="16">` : ''}<u aria-hidden="true">✓</u></span>
+  <span class="pt"><b>${t}</b><small>${d}</small><code>› ${res}</code></span><span class="st">queued</span></li>`; }).join('');
 let running = false;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function runPipe() {
   if (running) return; running = true; $('#runBtn').disabled = true;
-  const lis = [...pipe.children]; lis.forEach(l => { l.className = ''; l.querySelector('.st').textContent = 'queued'; }); pipe.style.setProperty('--pg', '0%');
-  const t0 = Date.now();
-  for (const l of lis) {
-    l.className = 'run'; l.querySelector('.st').textContent = 'running…';
+  const lis = [...pipe.children], st = $('#plSt'), bar = $('#plBar');
+  lis.forEach(l => { l.className = ''; l.querySelector('.st').textContent = 'queued'; }); pipe.style.setProperty('--pg', '0%'); bar.style.width = '0%';
+  st.className = 'pl-st run'; st.querySelector('em').textContent = 'running';
+  const t0 = performance.now(); let raf;
+  const tick = () => { $('#plT').textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's'; raf = requestAnimationFrame(tick); }; tick();
+  for (const [i, l] of lis.entries()) {
+    const s0 = performance.now(), sEl = l.querySelector('.st');
+    l.className = 'run';
+    const lt = setInterval(() => sEl.textContent = ((performance.now() - s0) / 1000).toFixed(1) + 's', 80); sEl.textContent = '0.0s';
     await new Promise(r => setTimeout(r, reduce ? 60 : 520));
-    l.className = 'done'; l.querySelector('.st').textContent = '✓ passed';
-    pipe.style.setProperty('--pg', ((lis.indexOf(l) + 1) / lis.length * 100) + '%');
+    clearInterval(lt); l.className = 'done'; sEl.textContent = '✓ ' + ((performance.now() - s0) / 1000).toFixed(2) + 's';
+    const pg = (i + 1) / lis.length * 100; pipe.style.setProperty('--pg', pg + '%'); bar.style.width = pg + '%';
   }
-  $('#pipeCap').textContent = `All ${lis.length} gates passed in ${((Date.now() - t0) / 1000).toFixed(1)}s (demo). Vulnerable releases never reach production.`;
+  cancelAnimationFrame(raf); const tt = ((performance.now() - t0) / 1000).toFixed(1);
+  $('#plT').textContent = tt + 's'; st.className = 'pl-st ok'; st.querySelector('em').textContent = 'passed';
+  $('#pipeCap').innerHTML = `<b>✓ All ${lis.length} gates passed in ${tt}s</b> (demo) — vulnerable releases never reach production.`;
   running = false; $('#runBtn').disabled = false;
 }
 $('#runBtn').addEventListener('click', runPipe);
