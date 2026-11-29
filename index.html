@@ -102,12 +102,34 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-rad
 @media(prefers-reduced-motion:reduce){.core a,.core img,.sc{transition:none}}
 .empty{color:var(--mute);padding:20px 0}
 /* timeline */
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
-.tl li{position:relative;padding:0 0 26px 26px}.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
-.tl .when{font-size:14px;color:var(--mute);white-space:nowrap}.tl h3{font-size:21px;margin:2px 0}.tl .org{color:var(--mute);margin:0 0 6px}
-.tl details summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:32px;display:flex;align-items:center}
-.tl ul{margin:8px 0 0;padding-left:18px;color:var(--ink)}.tl ul li{padding:0;margin:4px 0}.tl ul li::before{display:none}
-.tl ul li b{font-weight:600}
+.xsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.xsum div{padding:14px 16px;border-radius:12px;background:linear-gradient(180deg,rgba(127,139,255,.09),rgba(16,19,40,.55));border:1px solid #262c5a}
+.xsum b{display:block;font:500 28px/1.1 Spectral,serif;color:#fff}.xsum span{font-size:13px;color:var(--mute)}
+.cbar{margin:0 0 34px;padding:0 2px}.cb-track{position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid #232850}
+.cb-track i{position:absolute;top:3px;bottom:3px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 80%,transparent),color-mix(in srgb,var(--c) 40%,transparent));box-shadow:0 0 16px -4px var(--c);overflow:hidden;margin-left:2px}
+.cb-track em{display:block;padding:0 8px;font:600 11.5px/24px Inter,sans-serif;font-style:normal;color:#0b0d1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-years{position:relative;height:18px;margin-top:6px}.cb-years span{position:absolute;font:11px "JetBrains Mono",monospace;color:var(--mute);transform:translateX(-2px)}
+.tl{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(#7f8bff,#4cc9f0 35%,#4fd18b 65%,#ff8a4c);opacity:.55;border-radius:2px}
+.tl>li{position:relative;padding:0 0 18px}
+.tl>li::before{content:"";position:absolute;left:-30px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px var(--c)}
+.tl>li.now::before{animation:xpulse 2s ease-in-out infinite}@keyframes xpulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 0%,transparent),0 0 16px var(--c)}}
+.xc{position:relative;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 9%,rgba(16,19,40,.85)),rgba(12,14,30,.85) 55%);border:1px solid color-mix(in srgb,var(--c) 26%,#232850);backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.xc:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--c) 65%,transparent);box-shadow:0 14px 40px -20px var(--c)}
+.xc header{display:flex;align-items:flex-start;gap:14px}
+.xm{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;font:600 15px Inter,sans-serif;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#14183a));box-shadow:0 6px 18px -6px var(--c)}
+.xh{flex:1}.tl h3{font-size:21px;margin:0 0 3px}.tl .org{margin:0;color:#d6d8ea;font-weight:500;font-size:15px}.tl .org span{color:var(--mute);font-weight:400}
+.xd{display:grid;justify-items:end;gap:4px;text-align:right}.tl .when{font:12.5px "JetBrains Mono",monospace;color:#c4c9ff;white-space:nowrap;padding:3px 9px;border-radius:99px;background:rgba(127,139,255,.1);border:1px solid #2c3366}
+.xd small{font-size:12px;color:var(--mute)}
+.xnow{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4fd18b;padding:2px 8px;border-radius:99px;background:rgba(79,209,139,.12);border:1px solid rgba(79,209,139,.35)}
+.xt{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0 60px}.xt img{width:30px;height:30px;padding:4px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid #262a44;transition:transform .2s}.xt img:hover{transform:translateY(-2px) scale(1.08)}
+.tl details{margin:12px 0 0 60px}.tl details summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:8px;color:var(--c);font:500 13.5px Inter,sans-serif;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.tl details summary::-webkit-details-marker{display:none}.tl details summary::after{content:"▾";transition:transform .2s}.tl details[open] summary::after{transform:rotate(180deg)}
+.tl ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;color:var(--ink)}
+.tl ul li{position:relative;padding-left:26px;line-height:1.5}.tl ul li::before{content:"✓";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#0b0d1c;background:var(--c)}
+.tl ul li b{font-weight:600;color:#fff}
+@media(max-width:700px){.xsum{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-track em{display:none}.tl{padding-left:24px}.tl::before{left:5px}.tl>li::before{left:-24px}.xc{padding:16px}.xc header{flex-wrap:wrap}.xd{justify-items:start;text-align:left;width:100%;grid-auto-flow:column;justify-content:start;align-items:center}.xt,.tl details{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tl>li.now::before{animation:none}.xc,.xt img{transition:none}}
 /* certs */
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .cert{display:flex;gap:14px;align-items:flex-start}.cert .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font:600 14px Inter}
@@ -344,7 +366,9 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 
 <section class="band" id="experience"><div class="wrap">
   <h2>Experience</h2>
-  <p class="lede">Five roles from on-prem systems engineering to senior cloud DevOps.</p>
+  <p class="lede">From on-prem systems engineering to senior cloud DevOps — four roles, one direction.</p>
+  <div class="xsum" id="xsum"></div>
+  <div class="cbar" id="cbar" aria-hidden="true"></div>
   <ol class="tl" id="tl"></ol>
   <h3 style="margin:16px 0 12px">Education</h3>
   <div class="certs">
@@ -583,13 +607,30 @@ drawSkills();
 
 /* experience */
 const jobs = [
-  { r: 'Sr DevOps Engineer', o: 'Iris Software, Gurugram', d: 'Jul 2026 – Present', b: ['Manage AWS infrastructure and cloud operations to keep applications reliable and highly available', 'Automate infrastructure provisioning and configuration management with Terraform', 'Maintain CI/CD pipelines and deployment automation to streamline releases', 'Troubleshoot infrastructure, run security reviews and monitoring', 'Coordinate with distributed teams via Teams and Slack; document changes and runbooks for global self-service'] },
-  { r: 'Cloud System Engineer', o: 'Capital Numbers Infotech Ltd., Gurugram', d: 'Jan 2026 – Jul 2026', b: ['Resolved SSL/TLS configuration issues for secure, uninterrupted access', 'Deployed and configured WordPress on a Hostinger VPS, including server setup and domain integration', 'Executed a database migration with minimal downtime while preserving data integrity', 'Automated C++ build generation with Python and published artefacts to AWS S3'] },
-  { r: 'DevOps Engineer', o: 'AerinTech IT Services Pvt. Ltd., Chandigarh', d: 'Dec 2022 – Dec 2025', b: ['Designed CI/CD pipelines with Jenkins, GitHub Actions and AWS CodePipeline, reducing deployment time', '<b>Led the Jenkins → GitLab CI/CD migration</b>, improving pipeline efficiency and maintainability', 'Automated provisioning with Terraform and Terragrunt, reducing configuration drift', 'Containerised applications with Docker and deployed them on AWS ECS', 'Integrated Prometheus, Grafana and Grafana Cloud alerting, reducing incident response time', 'Strengthened security with IAM policies, AWS SSO and RBAC; optimised cloud costs through right-sizing', 'Wrote pipeline and infrastructure docs that reduced onboarding time', '<b>Star Performer Award (2023)</b>'] },
-  { r: 'DevOps Intern', o: 'ToXSL Technologies Pvt. Ltd., Mohali', d: 'Sep 2022 – Dec 2022', b: ['Helped build and maintain CI/CD pipelines and AWS setup (EC2, IAM)', 'Worked on Docker containerisation and deployment troubleshooting'] },
-  { r: 'Computer System & Automation Engineer', o: 'Uttar Haryana Bijli Vitran Nigam, Panchkula', d: 'Jul 2021 – Oct 2022', b: ['Managed cloud and on-prem servers for high availability and performance', 'Automated repetitive tasks with Python and Bash; monitored systems and resolved incidents'] },
+  { r: 'Sr DevOps Engineer', o: 'Iris Software, Gurugram', d: 'Jul 2026 – Present', m: 'IS', c: '#7f8bff', t: ['aws', 'terraform', 'cloudwatch', 'linux', 'slack'], b: ['Manage AWS infrastructure and cloud operations to keep applications reliable and highly available', 'Automate infrastructure provisioning and configuration management with Terraform', 'Maintain CI/CD pipelines and deployment automation to streamline releases', 'Troubleshoot infrastructure, run security reviews and monitoring', 'Coordinate with distributed teams via Teams and Slack; document changes and runbooks for global self-service'] },
+  { r: 'Cloud System Engineer', o: 'Capital Numbers Infotech Ltd., Gurugram', d: 'Jan 2026 – Jul 2026', m: 'CN', c: '#4cc9f0', t: ['python', 's3', 'linux', 'acm'], b: ['Resolved SSL/TLS configuration issues for secure, uninterrupted access', 'Deployed and configured WordPress on a Hostinger VPS, including server setup and domain integration', 'Executed a database migration with minimal downtime while preserving data integrity', 'Automated C++ build generation with Python and published artefacts to AWS S3'] },
+  { r: 'DevOps Engineer', o: 'AerinTech IT Services Pvt. Ltd., Chandigarh', d: 'Dec 2022 – Dec 2025', m: 'AT', c: '#4fd18b', t: ['jenkins', 'gitlab', 'githubactions', 'codepipeline', 'terraform', 'terragrunt', 'docker', 'ecs', 'prometheus', 'grafana', 'iam'], b: ['Designed CI/CD pipelines with Jenkins, GitHub Actions and AWS CodePipeline, reducing deployment time', '<b>Led the Jenkins → GitLab CI/CD migration</b>, improving pipeline efficiency and maintainability', 'Automated provisioning with Terraform and Terragrunt, reducing configuration drift', 'Containerised applications with Docker and deployed them on AWS ECS', 'Integrated Prometheus, Grafana and Grafana Cloud alerting, reducing incident response time', 'Strengthened security with IAM policies, AWS SSO and RBAC; optimised cloud costs through right-sizing', 'Wrote pipeline and infrastructure docs that reduced onboarding time', '<b>Star Performer Award (2023)</b>'] },
+  { r: 'Computer System & Automation Engineer', o: 'Uttar Haryana Bijli Vitran Nigam, Panchkula', d: 'Jul 2021 – Oct 2022', m: 'UH', c: '#ff8a4c', t: ['linux', 'python', 'bash'], b: ['Managed cloud and on-prem servers for high availability and performance', 'Automated repetitive tasks with Python and Bash; monitored systems and resolved incidents'] },
 ];
-$('#tl').innerHTML = jobs.map((j, i) => `<li><span class="when">${j.d}</span><h3>${j.r}</h3><p class="org">${j.o}</p><details${i < 1 ? ' open' : ''}><summary>${j.b.length} highlights</summary><ul>${j.b.map(x => `<li>${x}</li>`).join('')}</ul></details></li>`).join('');
+const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+const now = new Date(), nowM = now.getFullYear() * 12 + now.getMonth();
+const toM = x => x.trim() === 'Present' ? nowM : (([m, y]) => +y * 12 + MON[m])(x.trim().split(' '));
+const span = m => { const y = Math.floor(m / 12), r = m % 12; return [y && `${y} yr${y > 1 ? 's' : ''}`, r && `${r} mo${r > 1 ? 's' : ''}`].filter(Boolean).join(' ') || '1 mo'; };
+jobs.forEach(j => { const [a, b] = j.d.split('–'); j.a = toM(a); j.z = toM(b); j.len = j.z - j.a + 1; j.now = /Present/.test(j.d); });
+const first = Math.min(...jobs.map(j => j.a)), total = nowM - first + 1;
+$('#xsum').innerHTML = [[Math.floor(total / 12) + '+ yrs', 'hands-on experience'], [jobs.length, 'roles'], [new Set(jobs.map(j => j.o)).size, 'organisations'], [new Set(jobs.flatMap(j => j.t)).size + '+', 'tools across roles']]
+  .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+const years = []; for (let y = Math.floor(first / 12); y <= now.getFullYear(); y++) years.push(y);
+$('#cbar').innerHTML = `<div class="cb-track">${jobs.map(j => `<i style="left:${(j.a - first) / total * 100}%;width:${j.len / total * 100}%;--c:${j.c}" title="${j.r} · ${j.d}"><em>${j.r}</em></i>`).join('')}</div>
+  <div class="cb-years">${years.map(y => `<span style="left:${Math.max(0, (y * 12 - first) / total * 100)}%">${y}</span>`).join('')}</div>`;
+const TN = { aws: 'AWS', terraform: 'Terraform', cloudwatch: 'CloudWatch', linux: 'Linux', slack: 'Slack · Teams', python: 'Python', s3: 'Amazon S3', acm: 'SSL/TLS (ACM)', jenkins: 'Jenkins', gitlab: 'GitLab CI/CD', githubactions: 'GitHub Actions', codepipeline: 'AWS CodePipeline', terragrunt: 'Terragrunt', docker: 'Docker', ecs: 'Amazon ECS', prometheus: 'Prometheus', grafana: 'Grafana', iam: 'IAM · SSO · RBAC', bash: 'Bash' };
+$('#tl').innerHTML = jobs.map((j, i) => { const [org, ...loc] = j.o.split(', ');
+  return `<li style="--c:${j.c}"${j.now ? ' class="now"' : ''}><article class="xc">
+  <header><span class="xm">${j.m}</span><div class="xh"><h3>${j.r}</h3><p class="org">${org}<span> · ${loc.join(', ')}</span></p></div>
+  <div class="xd">${j.now ? '<span class="xnow">Current</span>' : ''}<span class="when">${j.d}</span><small>${span(j.len)}</small></div></header>
+  <div class="xt">${j.t.map(t => `<img src="logos/${t}.svg" alt="${TN[t] || t}" title="${TN[t] || t}" width="22" height="22" loading="lazy">`).join('')}</div>
+  <details${i < 1 ? ' open' : ''}><summary><span>${j.b.length} highlights</span></summary><ul>${j.b.map(x => `<li>${x}</li>`).join('')}</ul></details>
+</article></li>`; }).join('');
 
 /* time zones */
 const zones = [['India (me)', 'Asia/Kolkata'], ['San Francisco', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['Dubai', 'Asia/Dubai'], ['Singapore', 'Asia/Singapore'], ['Sydney', 'Australia/Sydney']];
@@ -956,7 +997,7 @@ $('#tk').innerHTML = ops.concat(ops).map(s => `<span>${s}</span>`).join('');
 
 /* ===== count-up stats + reveal on scroll ===== */
 function countUp(el) { const to = +el.dataset.to, suf = el.dataset.suf || '', t0 = performance.now(); const step = t => { const k = Math.min((t - t0) / 1200, 1), e = 1 - (1 - k) ** 3; el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-document.querySelectorAll('.stat,.proj,.sgrid .panel,.core a,.tl>li,.cert').forEach(el => el.classList.add('reveal'));
+document.querySelectorAll('.stat,.proj,.sgrid .panel,.core a,.tl>li,.xsum div,.cert').forEach(el => el.classList.add('reveal'));
 const rio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); const n = en.target.querySelector('[data-to]'); if (n && !reduce) countUp(n); rio.unobserve(en.target); }), { threshold: .15 });
 const watchReveal = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => rio.observe(el));
 watchReveal(); new MutationObserver(watchReveal).observe($('#sgrid'), { childList: true });
