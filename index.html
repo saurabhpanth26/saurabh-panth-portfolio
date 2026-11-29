@@ -37,7 +37,7 @@ h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,3.6vw,42px);margin-b
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{font:600 18px Spectral,serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;font:600 14px Inter}
+.av{position:relative;flex:none;width:42px;height:42px;border-radius:50%;padding:2px;isolation:isolate}.av::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(from var(--ang,0deg),var(--acc),#38d3ff,var(--ok),#b98cff,var(--acc));animation:avspin 6s linear infinite}.av b{position:absolute;inset:2px;border-radius:50%;border:2px solid var(--bg);overflow:hidden}.av b{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#9aa3ff,var(--acc) 55%,#3b2fb0);color:#fff;font:600 14px Inter;letter-spacing:.5px}.av b svg{width:100%;height:100%;display:block;background:radial-gradient(circle at 50% 35%,#2a3170,#151a3c)}.av i{position:absolute;right:-1px;bottom:-1px;z-index:2;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes avspin{to{--ang:360deg}}.logo:hover .av::before{animation-duration:1.5s}
 .links{display:flex;gap:4px;flex-wrap:wrap}.links a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}.links a:hover,.links a.on{color:var(--ink);background:var(--bg2)}
 kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mute)}
 /* hero */
@@ -212,14 +212,26 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 .cursor::after{content:"▋";animation:blink 1s steps(1) infinite;color:#7f8bff}@keyframes blink{50%{opacity:0}}
 @media(max-width:900px){.stage-wrap,.proj,.contact{grid-template-columns:minmax(0,1fr)}.links{display:none}}
 @media(max-width:600px){.clockbar{grid-template-columns:minmax(0,1fr);gap:18px}.pipe li{grid-template-columns:32px minmax(0,1fr)}.pipe .st{grid-column:2}.term{min-height:360px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pipe li{transition:none}.tk,.status i,.pipe li.done .dot{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pipe li{transition:none}.tk,.status i,.pipe li.done .dot,.av::before{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* illustrated avatar */
+.buddy{position:absolute;right:34px;bottom:calc(100% - 14px);width:190px;pointer-events:none}
+.buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.buddy .bd-head{transform-origin:100px 150px;animation:bdtilt 7s ease-in-out infinite}
+.bd-eye{transform-box:fill-box;transform-origin:center;animation:bdblink 5.5s infinite}
+.bd-pu{transform:translate(var(--px,0px),var(--py,0px));transition:transform .18s ease-out}
+.bd-led{animation:bdled 1.6s steps(2) infinite}
+@keyframes bdblink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes bdtilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
+@keyframes bdled{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.buddy .bd-head,.bd-eye,.bd-led{animation:none}.bd-pu{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><b>SP</b>Saurabh Panth</a>
+  <a class="logo" href="#top"><span class="av"><b aria-hidden="true" data-buddy="head">SP</b><i title="Available now"></i></span>Saurabh Panth</a>
   <div class="links" id="links">
     <a href="#impact">Impact</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#reviews">Reviews</a><a href="#remote">Remote</a><a href="#contact">Contact</a>
   </div>
@@ -243,7 +255,7 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
   <div class="tags"><a class="tag" href="https://www.credly.com/badges/01d5c4dc-9029-4aa0-8a9f-ec7c2203ae8a/linked_in_profile">✓ AWS Solutions Architect – Associate</a><a class="tag" href="https://www.credly.com/badges/1d9d4d7f-f4db-46b9-b447-a597f4265e2d/linked_in_profile">✓ AWS Cloud Practitioner</a><span class="tag">EKS · ECS · Lambda</span><span class="tag">Terraform · Terragrunt</span><span class="tag">GitLab CI · GitHub Actions · Jenkins</span><span class="tag">ArgoCD</span><span class="tag">Prometheus · Grafana</span></div>
   </div>
 
-  <aside class="hud" aria-hidden="true"><b>Live platform simulation</b>
+  <aside class="hud" aria-hidden="true"><div class="buddy" data-buddy="full"></div><b>Live platform simulation</b>
     <div class="lg"><span><i style="background:#4cc9f0"></i>user traffic</span><span><i style="background:#b48cff"></i>deploys</span><span><i style="background:#ff5c7a"></i>blocked CVE</span><span><i style="background:#ff8a4c"></i>telemetry</span><span><i style="background:#9b6bff"></i>terraform</span></div>
     <div id="hudlog"></div></aside>
   <div class="stage-wrap">
@@ -776,11 +788,12 @@ if (hasGL) {
   }
   size(); addEventListener('resize', size);
 
+  const SIM_SPEED = .45; // <1 slows the whole hero simulation (traffic, deploys, pods, log)
   function step(dt) {
     time += dt;
     // traffic pattern with spikes → HPA
     rate = 2.2 + 1.6 * Math.sin(time * .25) + (Math.sin(time * .9) > .92 ? 4 : 0) + Math.max(0, Math.sin(time * .11)) * 3;
-    accReq += rate * dt; while (accReq >= 1) { accReq--; Math.random() < .2 ? spawn(R.stat, { kind: 'static', speed: 5 }) : spawn(R.req, { kind: 'req', speed: 6 + Math.random() * 2 }); if (Math.random() < .25) setTimeout(() => spawn(R.api, { kind: 'api', speed: 4 }), 2600); }
+    accReq += rate * dt; while (accReq >= 1) { accReq--; Math.random() < .2 ? spawn(R.stat, { kind: 'static', speed: 5 }) : spawn(R.req, { kind: 'req', speed: 6 + Math.random() * 2 }); if (Math.random() < .25) setTimeout(() => spawn(R.api, { kind: 'api', speed: 4 }), 2600 / SIM_SPEED); }
     if ((nextDeploy -= dt) <= 0) { const bad = Math.random() < .3; spawn(R.dep, { kind: 'deploy', bad, big: true, speed: 4 }); logEvent(bad ? 'pipeline: image scan started…' : 'git push → pipeline started'); nextDeploy = 6 + Math.random() * 4; }
     if ((nextTf -= dt) <= 0) { spawn(R.tfa, { kind: 'tf', big: true, speed: 5 }); logEvent('terraform apply · 0 drift'); nextTf = 14; }
     if ((nextTel -= dt) <= 0) { spawn(R.tel, { kind: 'tel', speed: 5 }); nextTel = .7; }
@@ -834,7 +847,7 @@ if (hasGL) {
   function frame(now) {
     if (!on) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    step(dt); place(); renderer.render(scene, camera); requestAnimationFrame(frame);
+    step(dt * SIM_SPEED); place(); renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   const go = () => { last = performance.now(); requestAnimationFrame(frame); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
@@ -862,6 +875,55 @@ const pio = new IntersectionObserver(es => { pipeVisible = es[0].isIntersecting;
 setTimeout(() => runPipe(), 900);
 setInterval(() => { if (pipeVisible && !running && !document.hidden) runPipe(); }, 11000);
 }
+</script>
+<script>
+/* Illustrated avatar: original SVG character, used in the nav (head crop) and leaning on the HUD card. */
+(() => {
+  const skin = '#c68a5f', skinD = '#a46c45', hair = '#2e2438', hood = '#3d48c8', hoodD = '#2f39a6', gear = '#2a2f55';
+  const head = `<g class="bd-head">
+    <path d="M70 158C75 138 125 138 130 158Z" fill="${hoodD}"/>
+    <rect x="87" y="126" width="26" height="32" rx="8" fill="${skinD}"/>
+    <circle cx="61" cy="100" r="9" fill="${skin}"/><circle cx="139" cy="100" r="9" fill="${skin}"/>
+    <ellipse cx="100" cy="96" rx="40" ry="46" fill="${skin}"/>
+    <path d="M58 94C52 52 82 38 104 42C130 40 150 60 142 96C138 80 128 70 116 66C104 75 84 77 70 72C64 79 60 87 58 94Z" fill="${hair}"/>
+    <path d="M78 84Q86 78 94 82M106 82Q114 78 122 84" stroke="${hair}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <g class="bd-eye"><ellipse cx="86" cy="97" rx="7.5" ry="8" fill="#fff"/><g class="bd-pu"><circle cx="86" cy="98" r="3.9" fill="${hair}"/><circle cx="87.4" cy="96.4" r="1.2" fill="#fff"/></g></g>
+    <g class="bd-eye"><ellipse cx="114" cy="97" rx="7.5" ry="8" fill="#fff"/><g class="bd-pu"><circle cx="114" cy="98" r="3.9" fill="${hair}"/><circle cx="115.4" cy="96.4" r="1.2" fill="#fff"/></g></g>
+    <g fill="rgba(160,200,255,.08)" stroke="${gear}" stroke-width="2.5"><circle cx="86" cy="97" r="12"/><circle cx="114" cy="97" r="12"/></g>
+    <path d="M98 96Q100 93 102 96M74 95L62 92M126 95L138 92" stroke="${gear}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M100 103Q95 112 101 113" stroke="${skinD}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="75" cy="114" r="5" fill="#e07a6a" opacity=".35"/><circle cx="125" cy="114" r="5" fill="#e07a6a" opacity=".35"/>
+    <path d="M89 120Q100 131 111 120Z" fill="#5e2a26"/><path d="M92 121Q100 124 108 121" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M55 96C52 42 148 42 145 96" stroke="${gear}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="47" y="87" width="15" height="25" rx="6" fill="${gear}"/><rect x="138" y="87" width="15" height="25" rx="6" fill="${gear}"/>
+    <path d="M55 110C57 128 71 134 84 130" stroke="${gear}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="86" cy="129" r="4.2" fill="#7f8bff"/><circle class="bd-led" cx="54.5" cy="99" r="2.2" fill="#4fd18b"/>
+  </g>`;
+  const body = `<path d="M28 215C30 180 52 160 82 154L118 154C148 160 170 180 172 215Z" fill="${hood}"/>
+    <path d="M78 154C86 172 114 172 122 154" stroke="${hoodD}" stroke-width="5" fill="none"/>
+    <path d="M91 166L89 192M109 166L111 192" stroke="#e9e9f2" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="138" y="190" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#a9b2ff">&lt;/&gt;</text>
+    <ellipse cx="62" cy="206" rx="14" ry="6" fill="${hoodD}"/><ellipse cx="138" cy="206" rx="14" ry="6" fill="${hoodD}"/>
+    <ellipse cx="62" cy="214" rx="15" ry="9.5" fill="${skin}"/><ellipse cx="138" cy="214" rx="15" ry="9.5" fill="${skin}"/>
+    <path d="M55 210V221M62 209V222M69 210V221M131 210V221M138 209V222M145 210V221" stroke="${skinD}" stroke-width="1.5" stroke-linecap="round"/>`;
+  document.querySelectorAll('[data-buddy]').forEach(el => {
+    const full = el.dataset.buddy === 'full';
+    el.innerHTML = `<svg viewBox="${full ? '0 0 200 230' : '44 34 112 112'}" aria-hidden="true">${full ? body : ''}${head}</svg>`;
+  });
+  // eyes follow the pointer
+  const svgs = [...document.querySelectorAll('[data-buddy] svg')];
+  let raf = 0, mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+  function look() {
+    raf = 0;
+    svgs.forEach(svg => {
+      const r = svg.getBoundingClientRect(); if (!r.width) return;
+      const full = r.height > 80, cx = r.left + r.width / 2, cy = r.top + r.height * (full ? .42 : .55);
+      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 3;
+      svg.style.setProperty('--px', (dx / d * k).toFixed(2) + 'px'); svg.style.setProperty('--py', (dy / d * k * .8).toFixed(2) + 'px');
+    });
+  }
+})();
 </script>
 </body>
 </html>
