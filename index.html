@@ -83,8 +83,23 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-rad
 .tools input{flex:1 1 260px;min-height:44px;font:16px Inter;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .fbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter;cursor:pointer}.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.sgrid .panel h3{font-size:19px;margin-bottom:10px}.sk{display:flex;flex-wrap:wrap;gap:6px}.sk span{font-size:14px;padding:4px 10px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
-.sk span.hit{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.core{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 26px}
+.core a{display:grid;justify-items:center;align-content:start;text-align:center;line-height:1.25;gap:8px;padding:16px 6px 12px;border-radius:14px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;background:linear-gradient(180deg,rgba(127,139,255,.08),rgba(16,19,40,.6));border:1px solid #262c5a;transition:transform .25s,border-color .25s,box-shadow .25s}
+.core a:hover{transform:translateY(-4px);border-color:#7f8bff;box-shadow:0 10px 30px -10px rgba(127,139,255,.55)}
+.core img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));transition:transform .3s}.core a:hover img{transform:scale(1.12) rotate(-4deg)}
+.sgrid .panel.sc{position:relative;overflow:hidden;padding-top:22px;border-color:color-mix(in srgb,var(--c) 28%,#262a44);transition:border-color .25s,box-shadow .25s,transform .25s}
+.sc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c),transparent)}
+.sc::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);pointer-events:none}
+.sc:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 14px 40px -18px var(--c);transform:translateY(-3px)}
+.sc-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sc-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,#0c0f24);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.sc-ic img{width:26px;height:26px;object-fit:contain}
+.sgrid .panel .sc-h h3{font-size:19px;margin:0;line-height:1.15}.sc-h small{display:block;color:var(--mute);font:12px "JetBrains Mono",monospace;margin-top:3px}
+.sk{display:flex;flex-wrap:wrap;gap:7px}
+.sk span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:5px 10px 5px 7px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid #262a44;transition:background .2s,border-color .2s,opacity .2s}
+.sk span:hover{background:color-mix(in srgb,var(--c) 12%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.sk img{width:18px;height:18px;object-fit:contain}.sk i{width:7px;height:7px;margin:0 5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.sk span.hit{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:var(--c);color:#fff;box-shadow:0 0 14px -4px var(--c)}.sk.q span:not(.hit){opacity:.35}
+@media(prefers-reduced-motion:reduce){.core a,.core img,.sc{transition:none}}
 .empty{color:var(--mute);padding:20px 0}
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
@@ -322,6 +337,7 @@ a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:
 <section class="band alt" id="skills"><div class="wrap">
   <h2>Skills &amp; toolbox</h2>
   <p class="lede">Search for a tool you need — matching skills light up.</p>
+  <div class="core" id="core" aria-label="Daily drivers"></div>
   <div class="tools"><input id="sq" type="search" placeholder="Try “terraform”, “eks” or “grafana”" aria-label="Search skills"><div class="row" id="sf"></div></div>
   <div class="sgrid" id="sgrid"></div>
 </div></section>
@@ -538,13 +554,27 @@ const skills = {
   'Scripting & systems': ['Bash', 'Python', 'Linux administration', 'Git / GitHub'],
   'Ways of working': ['Agile / Scrum', 'Incident management', 'Cost optimisation', 'Jira', 'Confluence', 'Notion', 'Slack · Teams · Zoom', 'Runbooks & documentation'],
 };
+const SKI = { EC2: 'ec2', S3: 's3', IAM: 'iam', VPC: 'vpc', ECS: 'ecs', EKS: 'eks', Lambda: 'lambda', 'API Gateway': 'apigateway', CloudFront: 'cloudfront', 'Route 53': 'route53', RDS: 'rds', ACM: 'acm', Cognito: 'cognito', CloudWatch: 'cloudwatch', Organizations: 'organizations', SSO: 'sso', GuardDuty: 'guardduty', 'Security Hub': 'securityhub',
+  'Jenkins (admin)': 'jenkins', 'GitLab CI/CD': 'gitlab', 'GitHub Actions': 'githubactions', 'AWS CodePipeline': 'codepipeline', 'ArgoCD (GitOps)': 'argocd',
+  Docker: 'docker', Kubernetes: 'kubernetes', Helm: 'helm', 'NGINX Ingress': 'nginx', Terraform: 'terraform', Terragrunt: 'terragrunt',
+  SonarQube: 'sonarqube', Trivy: 'trivy', Gitleaks: 'gitleaks', 'OWASP ZAP': 'owasp', 'SBOM generation': 'sbom', 'IAM policies': 'iam',
+  Prometheus: 'prometheus', Grafana: 'grafana', 'Grafana Cloud': 'grafana', 'New Relic': 'newrelic', 'VPC Flow Logs': 'vpc',
+  Bash: 'bash', Python: 'python', 'Linux administration': 'linux', 'Git / GitHub': 'github', Jira: 'jira', Confluence: 'confluence', Notion: 'notion', 'Slack · Teams · Zoom': 'slack' };
+const SKG = { 'Cloud (AWS)': ['#ff9900', 'aws'], 'CI/CD & release': ['#7f8bff', 'githubactions'], 'Containers & orchestration': ['#4cc9f0', 'kubernetes'], 'Infrastructure as code': ['#b48cff', 'terraform'],
+  'DevSecOps': ['#ff5c7a', 'trivy'], 'Monitoring & logging': ['#ff8a4c', 'grafana'], 'Scripting & systems': ['#4fd18b', 'bash'], 'Ways of working': ['#58a6ff', 'jira'] };
+const CORE = [['AWS', 'aws'], ['Terraform', 'terraform'], ['Kubernetes', 'kubernetes'], ['Docker', 'docker'], ['GitHub Actions', 'githubactions'], ['GitLab CI', 'gitlab'], ['Jenkins', 'jenkins'], ['ArgoCD', 'argocd'], ['Helm', 'helm'], ['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Python', 'python']];
+$('#core').innerHTML = CORE.map(([n, i]) => `<a href="#skills" data-q="${n === 'AWS' ? '' : n.split(' ')[0]}" ${n === 'AWS' ? 'data-g="Cloud (AWS)"' : ''}><img src="logos/${i}.svg" alt="" width="40" height="40" loading="lazy">${n}</a>`).join('');
+$('#core').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+  if (a.dataset.g) { $('#sq').value = ''; filt = a.dataset.g; } else { $('#sq').value = a.dataset.q; filt = 'All'; }
+  document.querySelectorAll('#sf .fbtn').forEach(x => x.classList.toggle('on', x.dataset.g === filt)); drawSkills(); $('#sgrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 let filt = 'All';
 const groups = ['All', 'Cloud (AWS)', 'CI/CD & release', 'Containers & orchestration', 'DevSecOps'];
 $('#sf').innerHTML = groups.map(g => `<button class="fbtn${g === 'All' ? ' on' : ''}" data-g="${g}">${g === 'Containers & orchestration' ? 'Containers' : g === 'Cloud (AWS)' ? 'AWS' : g === 'CI/CD & release' ? 'CI/CD' : g}</button>`).join('');
 function drawSkills() {
   const q = $('#sq').value.trim().toLowerCase();
   const html = Object.entries(skills).filter(([g, l]) => (filt === 'All' || g === filt) && (!q || g.toLowerCase().includes(q) || l.some(s => s.toLowerCase().includes(q))))
-    .map(([g, l]) => `<div class="panel"><h3>${g}</h3><div class="sk">${l.map(s => `<span class="${q && s.toLowerCase().includes(q) ? 'hit' : ''}">${s}</span>`).join('')}</div></div>`).join('');
+    .map(([g, l]) => { const [c, ic] = SKG[g] || ['#7f8bff', ''];
+      return `<div class="panel sc" style="--c:${c}"><div class="sc-h"><span class="sc-ic">${ic ? `<img src="logos/${ic}.svg" alt="" width="26" height="26">` : ''}</span><div><h3>${g}</h3><small>${l.length} tools</small></div></div><div class="sk${q ? ' q' : ''}">${l.map(s => `<span class="${q && s.toLowerCase().includes(q) ? 'hit' : ''}">${SKI[s] ? `<img src="logos/${SKI[s]}.svg" alt="" width="18" height="18" loading="lazy">` : '<i></i>'}${s}</span>`).join('')}</div></div>`; }).join('');
   $('#sgrid').innerHTML = html || '<p class="empty">No match yet — but I learn fast. Try another tool name.</p>';
 }
 $('#sq').addEventListener('input', drawSkills);
@@ -926,7 +956,7 @@ $('#tk').innerHTML = ops.concat(ops).map(s => `<span>${s}</span>`).join('');
 
 /* ===== count-up stats + reveal on scroll ===== */
 function countUp(el) { const to = +el.dataset.to, suf = el.dataset.suf || '', t0 = performance.now(); const step = t => { const k = Math.min((t - t0) / 1200, 1), e = 1 - (1 - k) ** 3; el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-document.querySelectorAll('.stat,.proj,.sgrid .panel,.tl>li,.cert').forEach(el => el.classList.add('reveal'));
+document.querySelectorAll('.stat,.proj,.sgrid .panel,.core a,.tl>li,.cert').forEach(el => el.classList.add('reveal'));
 const rio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); const n = en.target.querySelector('[data-to]'); if (n && !reduce) countUp(n); rio.unobserve(en.target); }), { threshold: .15 });
 const watchReveal = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => rio.observe(el));
 watchReveal(); new MutationObserver(watchReveal).observe($('#sgrid'), { childList: true });
