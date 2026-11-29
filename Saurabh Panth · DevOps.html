@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurabh Panth · DevOps</title>
+<meta name="description" content="Saurabh Panth — Sr DevOps Engineer (AWS). CI/CD, Kubernetes, Terraform, DevSecOps. Open to remote roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, an engineer's journal — confident without hype.
+   IDEA: the page behaves like a live CI/CD run: every section is a stage that has passed.
+   PICTURE: a deploy pipeline you can run, stage by stage, beside a working terminal.
+   COLOUR and TYPE: white / ink #14110f / ultramarine #1d2bd8, night #0d0e18; Spectral titles, Inter body, JetBrains Mono for shell only.
+   LAYOUT: one 1180px column, full-width bands, cards in minmax grids, stacks below 600px. */
+:root{color-scheme:dark;
+--bg:light-dark(#ffffff,#090b16);--bg2:light-dark(#f3f4fb,#11142a);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5b5d6b,#a2a4b8);
+--line:light-dark(#e2e3ee,#262a44);--acc:light-dark(#1d2bd8,#7f8bff);--accbg:light-dark(#e8eaff,#1b2050);--ok:light-dark(#11804a,#4fd18b);
+--card:light-dark(#ffffff,rgba(16,19,40,.82));--shadow:light-dark(0 1px 0 #e2e3ee,0 6px 24px rgba(20,17,15,.06),0 1px 0 #262a44,0 6px 24px rgba(0,0,0,.4));
+--term:#0b0d1c;--termink:#d7dbff}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}h3{font-size:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.alt{background:var(--bg2)}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);padding:8px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:600 18px Spectral,serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;font:600 14px Inter}
+.links{display:flex;gap:4px;flex-wrap:wrap}.links a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}.links a:hover,.links a.on{color:var(--ink);background:var(--bg2)}
+kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mute)}
+/* hero */
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.hero h1 em{font-style:italic}
+.hero .sub{font-size:18px;color:var(--mute);max-width:62ch;margin:18px 0 24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.tag{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--accbg);color:var(--acc)}
+.stage-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.phead span{font-size:14px;color:var(--mute)}
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.pipe li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);transition:background .3s,border-color .3s}
+.pipe .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;color:var(--mute);box-shadow:inset 0 -3px 0 var(--line)}
+.pipe b{font-weight:600;display:block;font-size:15px}.pipe small{color:var(--mute);font-size:13px}
+.pipe .st{font:13px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.pipe li.run{border-color:var(--acc);background:var(--accbg)}.pipe li.run .st{color:var(--acc)}
+.pipe li.done .dot{background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}.pipe li.done .st{color:var(--ok)}
+.term{background:var(--term);color:var(--termink);border-radius:16px;font:14px/1.55 "JetBrains Mono",monospace;display:flex;flex-direction:column;min-height:420px;box-shadow:0 12px 40px rgba(11,13,28,.35);overflow:hidden}
+.tbar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid #1e2240;color:#8d93c9;font-size:13px}.tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.tbar i+i{background:#febc2e}.tbar i+i+i{background:#28c840;margin-right:8px}
+.tout{flex:1;padding:14px;overflow-y:auto;max-height:440px;white-space:pre-wrap;word-break:break-word}
+.tout .p{color:#7f8bff}.tout .g{color:#4fd18b}.tout .m{color:#8d93c9}
+.tin{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #1e2240}.tin label{color:#7f8bff;white-space:nowrap}
+.tin input{flex:1;background:none;border:0;color:#fff;font:16px "JetBrains Mono",monospace;outline:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 12px}.chips button{background:#161a36;border:1px solid #262c5a;color:#c4c9ff;border-radius:7px;font:13px "JetBrains Mono",monospace;padding:6px 9px;cursor:pointer;min-height:32px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-top:3px solid var(--acc);padding:18px 4px 4px}.stat .n{font:500 clamp(40px,5vw,54px)/1 Spectral,serif}.stat p{margin:8px 0 0;color:var(--mute)}
+/* projects */
+.projects{display:grid;gap:20px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.proj dl{margin:14px 0 0;display:grid;gap:10px}.proj dt{font-weight:600;font-size:14px}.proj dd{margin:0;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:16px;border-radius:12px;background:var(--bg2);border:1px dashed var(--line)}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:500;box-shadow:inset 0 -2px 0 var(--line)}
+.flow em{font-style:normal;color:var(--acc);font-weight:600}
+.cap{font-size:13px;color:var(--mute);margin:8px 2px 0}
+/* skills */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tools input{flex:1 1 260px;min-height:44px;font:16px Inter;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter;cursor:pointer}.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.sgrid .panel h3{font-size:19px;margin-bottom:10px}.sk{display:flex;flex-wrap:wrap;gap:6px}.sk span{font-size:14px;padding:4px 10px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
+.sk span.hit{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.empty{color:var(--mute);padding:20px 0}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 26px 26px}.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.tl .when{font-size:14px;color:var(--mute);white-space:nowrap}.tl h3{font-size:21px;margin:2px 0}.tl .org{color:var(--mute);margin:0 0 6px}
+.tl details summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:32px;display:flex;align-items:center}
+.tl ul{margin:8px 0 0;padding-left:18px;color:var(--ink)}.tl ul li{padding:0;margin:4px 0}.tl ul li::before{display:none}
+.tl ul li b{font-weight:600}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cert{display:flex;gap:14px;align-items:flex-start}.cert .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font:600 14px Inter}
+.cert p{margin:2px 0 0;color:var(--mute);font-size:14px}
+/* remote */
+.clockbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:24px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--card)}
+.me .lbl{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.me .big{font:500 clamp(44px,6vw,64px)/1 "JetBrains Mono",monospace;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.me .big small{font-size:.38em;color:var(--mute);margin-left:8px}
+.me .status{margin:10px 0 0}
+.me .status i{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.modes div{padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.modes b{display:block;font-size:15px}.modes span{font-size:13px;color:var(--mute)}
+.modes em{font-style:normal;font-size:18px;display:block;margin-bottom:4px}
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.city{position:relative;overflow:hidden;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--sky,var(--card));box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.city:hover{transform:translateY(-3px);border-color:var(--acc)}
+.city[data-ph=dawn]{--sky:linear-gradient(160deg,#3b2a4f,#1a1630 70%)}
+.city[data-ph=day]{--sky:linear-gradient(160deg,#1f3a78,#141a3a 70%)}
+.city[data-ph=dusk]{--sky:linear-gradient(160deg,#4a2a3a,#191530 70%)}
+.city[data-ph=night]{--sky:linear-gradient(160deg,#0f1230,#090b16 70%)}
+.city .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.city .nm{font-weight:600}
+.city .orb{width:22px;height:22px;border-radius:50%;flex:none}
+.city[data-ph=day] .orb{background:#ffd36b;box-shadow:0 0 18px 4px rgba(255,211,107,.45)}
+.city[data-ph=dawn] .orb,.city[data-ph=dusk] .orb{background:#ff9a6b;box-shadow:0 0 16px 3px rgba(255,154,107,.4)}
+.city[data-ph=night] .orb{background:transparent;box-shadow:inset -6px -3px 0 0 #dfe3ff}
+.city .clk{font:500 38px/1.1 "JetBrains Mono",monospace;margin:12px 0 2px;font-variant-numeric:tabular-nums;color:#fff}
+.city .dt{font-size:13px;color:#b8bbd4}
+.city .day{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin:14px 0 12px}
+.city .day i{position:absolute;top:0;bottom:0;left:37.5%;width:37.5%;border-radius:99px;background:rgba(127,139,255,.55)}
+.city .day u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.city .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:#dfe2ff}
+.city .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.city .pill.live{color:#4fd18b;background:rgba(79,209,139,.12)}
+.city .pill.async{color:#9aa4ff;background:rgba(127,139,255,.14)}
+.city .pill.oncall{color:#ffc46b;background:rgba(255,196,107,.12)}
+.city.mine{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:12px}.cl li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.cl small{display:block;color:var(--mute);font-size:13px}
+form{display:grid;gap:12px}form label{font-size:14px;font-weight:500;display:grid;gap:6px}
+form input,form textarea{font:16px Inter;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+form textarea{min-height:130px;resize:vertical}
+.note{font-size:14px;color:var(--ok);min-height:1.4em;margin:0}
+.compose{padding:0;overflow:hidden}
+.compose .hd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.compose .hd i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.compose .hd i+i{background:#febc2e}.compose .hd i+i+i{background:#28c840;margin-right:8px}
+.compose form{padding:20px}
+.compose .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.compose input:focus,.compose textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.topics legend{font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.topics label{display:inline-flex;font-weight:400}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.topics span{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);font-size:13.5px;cursor:pointer;transition:all .2s}
+.topics input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--ink)}
+.topics input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.count{font:12px "JetBrains Mono",monospace;color:var(--mute);text-align:right;margin-top:-6px}
+.sendvia{font-size:13px;color:var(--mute);margin:4px 0 -2px}
+.send{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.send .btn{justify-content:center;padding:0 12px}
+.send .btn svg{width:18px;height:18px;flex:none}
+.send .btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.send .btn{transition:transform .15s,border-color .15s}
+@media(max-width:600px){.compose .two{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* palette */
+.pal{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px;z-index:20}
+.pal.open{display:flex}.pal .box{width:min(540px,100%);background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px;font:16px Inter;background:none;color:var(--ink);outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}.pal li{padding:11px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between}.pal li.sel{background:var(--accbg);color:var(--acc)}
+/* reviews */
+.upbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 32px;align-items:center;margin-bottom:22px}
+.uphead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+.upbadge{background:#14a800;color:#fff;font:600 14px Inter;padding:6px 12px;border-radius:99px}
+.upstars{color:#f5b544;font-size:20px;letter-spacing:2px}.upstars b{color:var(--ink);letter-spacing:0;margin-left:6px}
+.upstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.upstats b{display:block;font:500 34px/1.1 Spectral,serif}.upstats span{color:var(--mute);font-size:14px}
+.traits{display:grid;gap:9px}.tr{display:grid;grid-template-columns:170px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}
+.tr .m{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}.tr .m i{display:block;height:100%;background:linear-gradient(90deg,#14a800,#4fd18b);border-radius:5px;width:0;transition:width 1s ease}.tr span:last-child{text-align:right;color:var(--mute)}
+.upbar .cap{grid-column:2}
+.revtools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.revs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.rev{flex:0 0 min(400px,86%);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.rev .top{display:flex;justify-content:space-between;gap:8px;align-items:center}.rev .st{color:#f5b544;letter-spacing:1px}.rev .dt{font-size:13px;color:var(--mute);white-space:nowrap}
+.rev h3{font-size:19px}.rev blockquote{margin:0;font-size:16px;line-height:1.6;padding-left:16px;border-left:2px solid #14a800}
+.rev blockquote.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rev .more{align-self:flex-start;background:none;border:0;color:var(--acc);font:500 14px Inter;cursor:pointer;padding:6px 0;min-height:32px}
+.rev .end{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.rev .end span{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--mute)}
+.rev .src{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.upbar{grid-template-columns:minmax(0,1fr)}.upbar .cap{grid-column:1}.tr{grid-template-columns:130px minmax(0,1fr) 28px}}
+/* background + motion */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:var(--bg)}.band{position:relative}.alt{background:rgba(9,11,22,.78);backdrop-filter:blur(3px)}
+.band:not(.alt):not(.hero){background:rgba(9,11,22,.6)}
+.panel{backdrop-filter:blur(8px)}
+.hero{min-height:100vh}
+.intro{max-width:640px;min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center}
+.hud{position:absolute;right:max(5vw,16px);top:calc(100vh - 190px);width:300px;font:12px/1.5 "JetBrains Mono",monospace;color:#c4c9ff;background:rgba(9,11,22,.7);border:1px solid #262c5a;border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px)}
+.hud b{color:#eef0ff;font:600 13px Inter,sans-serif;display:block;margin-bottom:4px}
+.hud .lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0;color:#a2a4b8}.hud .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#hudlog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hudlog div:first-child{color:#4fd18b}
+@media(max-width:900px){.hud{display:none}.intro{min-height:auto;padding-top:12vh}.hero{min-height:0}}
+.hero{background:linear-gradient(90deg,rgba(9,11,22,.9) 0,rgba(9,11,22,.55) 38%,transparent 62%)}
+@media(max-width:900px){.hero{background:rgba(9,11,22,.55)}}
+a.tag{text-decoration:none}.vlink{display:inline-block;margin-top:6px;font-size:14px;font-weight:500;text-decoration:none}
+.ticker{overflow:hidden;background:var(--term);color:#a9b0ff;font:13px "JetBrains Mono",monospace;border-block:1px solid #1e2240;white-space:nowrap}
+.tk{display:inline-flex;gap:42px;padding:11px 0;animation:tick 60s linear infinite}.tk b{color:#4fd18b;font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+.pipe li.done .dot{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.15)}}
+.pipe::before{content:"";position:absolute;left:29px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--ok) var(--pg,0%),var(--line) var(--pg,0%));z-index:0;transition:--pg .4s}
+.pipe li{position:relative;z-index:1}
+.status i{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.cursor::after{content:"▋";animation:blink 1s steps(1) infinite;color:#7f8bff}@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){.stage-wrap,.proj,.contact{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.clockbar{grid-template-columns:minmax(0,1fr);gap:18px}.pipe li{grid-template-columns:32px minmax(0,1fr)}.pipe .st{grid-column:2}.term{min-height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pipe li{transition:none}.tk,.status i,.pipe li.done .dot{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><b>SP</b>Saurabh Panth</a>
+  <div class="links" id="links">
+    <a href="#impact">Impact</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#reviews">Reviews</a><a href="#remote">Remote</a><a href="#contact">Contact</a>
+  </div>
+  <button class="btn" id="palBtn" aria-label="Open quick jump">Jump <kbd>Ctrl K</kbd></button>
+</div></nav>
+
+<main id="main">
+<section class="band hero" id="top"><div class="wrap">
+  <div class="intro">
+  <div class="status"><i></i>Open to remote DevOps, Cloud &amp; Platform roles · available immediately</div>
+  <h1>I build AWS platforms that ship <em>faster</em>, break <em>less</em> and stay <em>secure</em>.</h1>
+  <p class="sub">Sr DevOps Engineer with 5+ years across CI/CD, Kubernetes, Terraform and DevSecOps. I own infrastructure end-to-end — from Terraform code to production monitoring — and work comfortably with distributed teams across US, UK, EU and APAC time zones.</p>
+  <div class="row">
+    <a class="btn pri" href="#work">See my work</a>
+    <a class="btn" href="#contact">Get in touch</a>
+    <a class="btn" id="resumeBtn" href="#" hidden>Download resume</a>
+    <a class="btn" href="https://linkedin.com/in/saurabhpanth">LinkedIn</a>
+    <a class="btn" href="https://www.credly.com/badges/01d5c4dc-9029-4aa0-8a9f-ec7c2203ae8a/linked_in_profile">AWS SAA badge ↗</a>
+    <a class="btn" href="https://www.upwork.com/freelancers/saurabhpanth">★ 5.0 on Upwork ↗</a>
+  </div>
+  <div class="tags"><a class="tag" href="https://www.credly.com/badges/01d5c4dc-9029-4aa0-8a9f-ec7c2203ae8a/linked_in_profile">✓ AWS Solutions Architect – Associate</a><a class="tag" href="https://www.credly.com/badges/1d9d4d7f-f4db-46b9-b447-a597f4265e2d/linked_in_profile">✓ AWS Cloud Practitioner</a><span class="tag">EKS · ECS · Lambda</span><span class="tag">Terraform · Terragrunt</span><span class="tag">GitLab CI · GitHub Actions · Jenkins</span><span class="tag">ArgoCD</span><span class="tag">Prometheus · Grafana</span></div>
+  </div>
+
+  <aside class="hud" aria-hidden="true"><b>Live platform simulation</b>
+    <div class="lg"><span><i style="background:#4cc9f0"></i>user traffic</span><span><i style="background:#b48cff"></i>deploys</span><span><i style="background:#ff5c7a"></i>blocked CVE</span><span><i style="background:#ff8a4c"></i>telemetry</span><span><i style="background:#9b6bff"></i>terraform</span></div>
+    <div id="hudlog"></div></aside>
+  <div class="stage-wrap">
+    <div class="panel">
+      <div class="phead"><h3>How I ship a release</h3><button class="btn pri" id="runBtn">▶ Run pipeline</button></div>
+      <ol class="pipe" id="pipe"></ol>
+      <p class="cap" id="pipeCap">The DevSecOps pipeline I build for containerised apps — press run to watch every gate pass.</p>
+    </div>
+    <div class="term" aria-label="Interactive terminal">
+      <div class="tbar"><i></i><i></i><i></i>saurabh@aws: ~/infra</div>
+      <div class="tout" id="tout" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="tin" id="tform" autocomplete="off"><label for="tinp">$</label><input id="tinp" placeholder="type help" aria-label="Terminal command" spellcheck="false"></form>
+    </div>
+  </div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="band alt" id="impact"><div class="wrap">
+  <h2>Impact at a glance</h2>
+  <p class="lede">Measured outcomes from pipeline automation and platform work.</p>
+  <div class="stats">
+    <div class="stat"><div class="n" data-to="35" data-suf="%">35%</div><p>faster deployments through CI/CD automation</p></div>
+    <div class="stat"><div class="n" data-to="40" data-suf="%">40%</div><p>less manual release effort</p></div>
+    <div class="stat"><div class="n" data-to="30" data-suf="%">30%</div><p>better build stability</p></div>
+    <div class="stat"><div class="n">★ 2023</div><p>Star Performer Award, AerinTech IT Services</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Featured work</h2>
+  <p class="lede">Three platforms I designed and built, each from problem to production.</p>
+  <div class="projects" id="projects"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Skills &amp; toolbox</h2>
+  <p class="lede">Search for a tool you need — matching skills light up.</p>
+  <div class="tools"><input id="sq" type="search" placeholder="Try “terraform”, “eks” or “grafana”" aria-label="Search skills"><div class="row" id="sf"></div></div>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">Five roles from on-prem systems engineering to senior cloud DevOps.</p>
+  <ol class="tl" id="tl"></ol>
+  <h3 style="margin:16px 0 12px">Education</h3>
+  <div class="certs">
+    <div class="panel cert"><div class="ic">MCA</div><div><b>Master of Computer Applications</b><p>Kurukshetra University, Kurukshetra</p></div></div>
+    <div class="panel cert"><div class="ic">BCom</div><div><b>Bachelor of Commerce</b><p>Panjab University, Chandigarh</p></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="certs"><div class="wrap">
+  <h2>Certifications &amp; awards</h2>
+  <p class="lede">Verified credentials and recognition.</p>
+  <div class="certs">
+    <div class="panel cert"><div class="ic">SAA</div><div><b>AWS Certified Solutions Architect – Associate</b><p>Amazon Web Services · 2026</p><a class="vlink" href="https://www.credly.com/badges/01d5c4dc-9029-4aa0-8a9f-ec7c2203ae8a/linked_in_profile">Verify on Credly ↗</a></div></div>
+    <div class="panel cert"><div class="ic">CLF</div><div><b>AWS Certified Cloud Practitioner</b><p>Amazon Web Services · 2023</p><a class="vlink" href="https://www.credly.com/badges/1d9d4d7f-f4db-46b9-b447-a597f4265e2d/linked_in_profile">Verify on Credly ↗</a></div></div>
+    <div class="panel cert"><div class="ic">★</div><div><b>Star Performer Award</b><p>AerinTech IT Services Pvt. Ltd. · 2023</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <h2>What Upwork clients say</h2>
+  <p class="lede">Every rated job on my Upwork profile scored 5.0 — hands-on server, virtualization, SSL and CI/CD work for clients who keep coming back.</p>
+  <div class="upbar panel">
+    <div class="uphead"><span class="upbadge">↗ Rising Talent</span><span class="upstars" aria-label="5.0 out of 5">★★★★★ <b>5.0</b></span></div>
+    <div class="upstats"><div><b>8 / 8</b><span>rated jobs at 5.0</span></div><div><b>10</b><span>jobs completed</span></div><div><b>164</b><span>hours billed</span></div><div><b>0–4 h</b><span>avg. response</span></div></div>
+    <div class="traits" id="traits"></div>
+    <p class="cap">Strengths clients endorsed, from Upwork's job insights.</p>
+  </div>
+  <div class="revtools"><div class="row" id="revf"></div><div class="row"><button class="btn" id="revPrev" aria-label="Previous review">←</button><button class="btn" id="revNext" aria-label="Next review">→</button></div></div>
+  <div class="revs" id="revs" tabindex="0" aria-label="Client reviews"></div>
+  <div class="row" style="margin-top:18px"><a class="btn pri" href="https://www.upwork.com/freelancers/saurabhpanth">See all reviews on Upwork ↗</a><a class="btn" href="#contact">Hire me directly</a></div>
+</div></section>
+
+<section class="band alt" id="remote"><div class="wrap">
+  <h2>Your time zone is my time zone</h2>
+  <p class="lede">Based in Gurugram, India, working with teams from San Francisco to Sydney. Production doesn't keep office hours, and neither do I. I join your standups, cover your release windows, and pick up the 2 AM page.</p>
+  <div class="panel clockbar">
+    <div class="me">
+      <div class="lbl">My clock · Gurugram</div>
+      <div class="big"><span id="meT">--:--</span><small>IST</small></div>
+      <div class="dt" id="meD" style="color:var(--mute);font-size:14px"></div>
+      <div class="status"><i></i>Reachable now, any hour</div>
+    </div>
+    <div class="modes">
+      <div><em>☀</em><b>Live overlap</b><span>I shift my hours to sit inside your workday</span></div>
+      <div><em>⇄</em><b>Async handover</b><span>Clear notes and runbooks before your morning</span></div>
+      <div><em>☾</em><b>On-call cover</b><span>Incidents and late deploys while you sleep</span></div>
+    </div>
+  </div>
+  <div class="cities" id="cities"></div>
+  <div class="certs" style="margin-top:20px">
+    <div class="panel"><h3>Async first</h3><p class="cap">Status updates and incident reports over Slack and Teams; runbooks so global teams can self-serve.</p></div>
+    <div class="panel"><h3>Self-managed</h3><p class="cap">Owns deliverables end-to-end without direct supervision; Jira, Confluence, Notion and Upwork workflows.</p></div>
+    <div class="panel"><h3>Secure access</h3><p class="cap">VPN, SSH and AnyDesk; IAM, SSO and RBAC aligned to best practice.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <h2>Let's build something reliable</h2>
+  <p class="lede">Hiring for a remote DevOps or platform role, or need a pipeline fixed? Reach me directly.</p>
+  <div class="contact">
+    <ul class="cl">
+      <li><div><small>Email</small>saurabh.panth@opsnextechnologies.com</div><button class="btn" data-copy="saurabh.panth@opsnextechnologies.com">Copy</button></li>
+      <li><div><small>Phone / WhatsApp</small>+91 78146 42611</div><button class="btn" data-copy="+9178146 42611">Copy</button></li>
+      <li><div><small>LinkedIn</small>linkedin.com/in/saurabhpanth</div><a class="btn" href="https://linkedin.com/in/saurabhpanth">Open</a></li>
+      <li><div><small>Upwork</small>Rising Talent · 5.0 on every rated job</div><a class="btn" href="https://www.upwork.com/freelancers/saurabhpanth">Open</a></li>
+      <li><div><small>Location</small>Gurugram, India · open to global remote</div></li>
+    </ul>
+    <div class="panel compose">
+      <div class="hd"><i></i><i></i><i></i>~/contact $ ./compose-message.sh</div>
+      <form id="cform" novalidate>
+        <div class="two">
+          <label>Your name<input id="cn" required autocomplete="name" placeholder="Jane Doe"></label>
+          <label>Your email<input id="ce" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+        </div>
+        <fieldset class="topics"><legend>What's this about?</legend>
+          <label><input type="radio" name="topic" value="Full-time role" checked><span>💼 Full-time role</span></label>
+          <label><input type="radio" name="topic" value="Contract / freelance"><span>🤝 Contract / freelance</span></label>
+          <label><input type="radio" name="topic" value="CI/CD or pipeline fix"><span>🔧 Pipeline fix</span></label>
+          <label><input type="radio" name="topic" value="AWS / infra review"><span>☁️ AWS / infra review</span></label>
+          <label><input type="radio" name="topic" value="Just saying hi"><span>👋 Just saying hi</span></label>
+        </fieldset>
+        <label>Message<textarea id="cm" required maxlength="1500" placeholder="Role, team, time zone, what you need…"></textarea></label>
+        <div class="count"><span id="cc">0</span>/1500</div>
+        <p class="sendvia">Your message is drafted for you. Pick where to send it from:</p>
+        <div class="send">
+          <button class="btn pri" type="button" data-via="gmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Gmail</button>
+          <button class="btn" type="button" data-via="outlook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Outlook</button>
+          <button class="btn" type="button" data-via="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</button>
+          <button class="btn" type="button" data-via="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg>Email app</button>
+          <button class="btn" type="button" data-via="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button>
+        </div>
+        <p class="note" id="cnote" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Saurabh Panth · Sr DevOps Engineer – AWS Cloud</span><span>I automate myself out of boring work</span></div></footer>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Quick jump"><div class="box"><input id="palIn" placeholder="Jump to a section…"><ul id="palList"></ul></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RESUME_URL = ''; // set to e.g. 'Saurabh_Panth_CV.pdf' once hosted next to this page
+const $ = s => document.querySelector(s);
+if (RESUME_URL) { const r = $('#resumeBtn'); r.href = RESUME_URL; r.hidden = false; }
+$('#yr').textContent = new Date().getFullYear();
+
+/* pipeline */
+const stages = [
+  ['git', 'Commit & merge review', 'GitLab / GitHub merge request'],
+  ['key', 'Gitleaks', 'Secret scanning blocks leaked credentials'],
+  ['qa', 'SonarQube', 'Code quality and coverage gate'],
+  ['img', 'Docker build + Trivy', 'Image vulnerability scan and SBOM'],
+  ['tf', 'Terraform / Terragrunt', 'Plan and apply infrastructure changes'],
+  ['k8s', 'ArgoCD → EKS', 'GitOps sync with automated rollback'],
+  ['zap', 'OWASP ZAP', 'Post-deployment security test'],
+  ['obs', 'Prometheus + Grafana', 'Dashboards, alerts and on-call'],
+];
+const pipe = $('#pipe');
+pipe.innerHTML = stages.map((s, i) => `<li id="st${i}"><span class="dot">${s[0]}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="st">queued</span></li>`).join('');
+let running = false;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function runPipe() {
+  if (running) return; running = true; $('#runBtn').disabled = true;
+  const lis = [...pipe.children]; lis.forEach(l => { l.className = ''; l.querySelector('.st').textContent = 'queued'; }); pipe.style.setProperty('--pg', '0%');
+  const t0 = Date.now();
+  for (const l of lis) {
+    l.className = 'run'; l.querySelector('.st').textContent = 'running…';
+    await new Promise(r => setTimeout(r, reduce ? 60 : 520));
+    l.className = 'done'; l.querySelector('.st').textContent = '✓ passed';
+    pipe.style.setProperty('--pg', ((lis.indexOf(l) + 1) / lis.length * 100) + '%');
+  }
+  $('#pipeCap').textContent = `All ${lis.length} gates passed in ${((Date.now() - t0) / 1000).toFixed(1)}s (demo). Vulnerable releases never reach production.`;
+  running = false; $('#runBtn').disabled = false;
+}
+$('#runBtn').addEventListener('click', runPipe);
+
+/* projects */
+const projects = [
+  { t: 'Kubernetes platform & GitOps automation',
+    p: 'Teams needed a production-ready Kubernetes platform where deployments are repeatable, reversible and observable.',
+    b: 'An EKS platform provisioned with Terraform and Helm; ArgoCD GitOps with automated sync and rollback; NGINX Ingress, Route 53 and Cert Manager for TLS; HPA, PDBs and resource quotas; Prometheus/Grafana observability.',
+    w: 'Every change goes through Git, rolls back automatically and scales under load without manual intervention.',
+    f: ['GitHub Actions', 'Terraform', 'EKS', 'Helm', 'ArgoCD', 'NGINX Ingress', 'Prometheus · Grafana · New Relic'] },
+  { t: 'DevSecOps CI/CD platform',
+    p: 'Container releases shipped without consistent security checks, so vulnerabilities could reach production.',
+    b: 'End-to-end pipelines for containerised apps on Kubernetes with Gitleaks, SonarQube and Trivy gates, automated SBOM generation and post-deployment OWASP ZAP testing.',
+    w: 'Security becomes a gate, not a review — vulnerable builds are blocked before they deploy.',
+    f: ['Commit', 'Gitleaks', 'SonarQube', 'Docker + Trivy', 'SBOM', 'Kubernetes', 'OWASP ZAP'] },
+  { t: 'Cloud infrastructure automation & serverless',
+    p: 'Multiple environments and AWS accounts were hard to keep consistent and secure.',
+    b: 'Multi-environment AWS provisioning with Terraform/Terragrunt; secure multi-account setup with Organizations, SSO and RBAC; a Lambda + API Gateway backend microservice; GuardDuty, Security Hub and VPC Flow Logs monitoring.',
+    w: 'Reusable, drift-free infrastructure across environments, with threats and misconfigurations surfaced automatically.',
+    f: ['Terragrunt', 'AWS Organizations + SSO', 'CloudFront', 'API Gateway', 'Lambda', 'RDS', 'GuardDuty · Security Hub'] },
+];
+$('#projects').innerHTML = projects.map(p => `<article class="panel proj">
+  <div><h3>${p.t}</h3><dl><dt>The problem</dt><dd>${p.p}</dd><dt>What I built</dt><dd>${p.b}</dd><dt>Why it matters</dt><dd>${p.w}</dd></dl></div>
+  <div><div class="flow">${p.f.map(x => `<span>${x}</span>`).join('<em>→</em>')}</div><p class="cap">Flow: ${p.f[0]} to ${p.f[p.f.length - 1]}</p></div>
+</article>`).join('');
+
+/* skills */
+const skills = {
+  'Cloud (AWS)': ['EC2', 'S3', 'IAM', 'VPC', 'ECS', 'EKS', 'Lambda', 'API Gateway', 'CloudFront', 'Route 53', 'RDS', 'ACM', 'Cognito', 'CloudWatch', 'Organizations', 'SSO', 'GuardDuty', 'Security Hub'],
+  'CI/CD & release': ['Jenkins (admin)', 'GitLab CI/CD', 'GitHub Actions', 'AWS CodePipeline', 'ArgoCD (GitOps)', 'Release management'],
+  'Containers & orchestration': ['Docker', 'Kubernetes', 'Helm', 'NGINX Ingress', 'Cert Manager', 'HPA', 'PDBs', 'Namespace isolation'],
+  'Infrastructure as code': ['Terraform', 'Terragrunt', 'Configuration management'],
+  'DevSecOps': ['SonarQube', 'Trivy', 'Gitleaks', 'OWASP ZAP', 'SBOM generation', 'IAM policies', 'RBAC'],
+  'Monitoring & logging': ['Prometheus', 'Grafana', 'Grafana Cloud', 'New Relic', 'CloudWatch', 'VPC Flow Logs', 'On-call'],
+  'Scripting & systems': ['Bash', 'Python', 'Linux administration', 'Git / GitHub'],
+  'Ways of working': ['Agile / Scrum', 'Incident management', 'Cost optimisation', 'Jira', 'Confluence', 'Notion', 'Slack · Teams · Zoom', 'Runbooks & documentation'],
+};
+let filt = 'All';
+const groups = ['All', 'Cloud (AWS)', 'CI/CD & release', 'Containers & orchestration', 'DevSecOps'];
+$('#sf').innerHTML = groups.map(g => `<button class="fbtn${g === 'All' ? ' on' : ''}" data-g="${g}">${g === 'Containers & orchestration' ? 'Containers' : g === 'Cloud (AWS)' ? 'AWS' : g === 'CI/CD & release' ? 'CI/CD' : g}</button>`).join('');
+function drawSkills() {
+  const q = $('#sq').value.trim().toLowerCase();
+  const html = Object.entries(skills).filter(([g, l]) => (filt === 'All' || g === filt) && (!q || g.toLowerCase().includes(q) || l.some(s => s.toLowerCase().includes(q))))
+    .map(([g, l]) => `<div class="panel"><h3>${g}</h3><div class="sk">${l.map(s => `<span class="${q && s.toLowerCase().includes(q) ? 'hit' : ''}">${s}</span>`).join('')}</div></div>`).join('');
+  $('#sgrid').innerHTML = html || '<p class="empty">No match yet — but I learn fast. Try another tool name.</p>';
+}
+$('#sq').addEventListener('input', drawSkills);
+$('#sf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.g; document.querySelectorAll('#sf .fbtn').forEach(x => x.classList.toggle('on', x === b)); drawSkills(); });
+drawSkills();
+
+/* experience */
+const jobs = [
+  { r: 'Sr DevOps Engineer', o: 'Iris Software, Gurugram', d: 'Jul 2026 – Present', b: ['Manage AWS infrastructure and cloud operations to keep applications reliable and highly available', 'Automate infrastructure provisioning and configuration management with Terraform', 'Maintain CI/CD pipelines and deployment automation to streamline releases', 'Troubleshoot infrastructure, run security reviews and monitoring', 'Coordinate with distributed teams via Teams and Slack; document changes and runbooks for global self-service'] },
+  { r: 'Cloud System Engineer', o: 'Capital Numbers Infotech Ltd., Gurugram', d: 'Jan 2026 – Jul 2026', b: ['Resolved SSL/TLS configuration issues for secure, uninterrupted access', 'Deployed and configured WordPress on a Hostinger VPS, including server setup and domain integration', 'Executed a database migration with minimal downtime while preserving data integrity', 'Automated C++ build generation with Python and published artefacts to AWS S3'] },
+  { r: 'DevOps Engineer', o: 'AerinTech IT Services Pvt. Ltd., Chandigarh', d: 'Dec 2022 – Dec 2025', b: ['Designed CI/CD pipelines with Jenkins, GitHub Actions and AWS CodePipeline, reducing deployment time', '<b>Led the Jenkins → GitLab CI/CD migration</b>, improving pipeline efficiency and maintainability', 'Automated provisioning with Terraform and Terragrunt, reducing configuration drift', 'Containerised applications with Docker and deployed them on AWS ECS', 'Integrated Prometheus, Grafana and Grafana Cloud alerting, reducing incident response time', 'Strengthened security with IAM policies, AWS SSO and RBAC; optimised cloud costs through right-sizing', 'Wrote pipeline and infrastructure docs that reduced onboarding time', '<b>Star Performer Award (2023)</b>'] },
+  { r: 'DevOps Intern', o: 'ToXSL Technologies Pvt. Ltd., Mohali', d: 'Sep 2022 – Dec 2022', b: ['Helped build and maintain CI/CD pipelines and AWS setup (EC2, IAM)', 'Worked on Docker containerisation and deployment troubleshooting'] },
+  { r: 'Computer System & Automation Engineer', o: 'Uttar Haryana Bijli Vitran Nigam, Panchkula', d: 'Jul 2021 – Oct 2022', b: ['Managed cloud and on-prem servers for high availability and performance', 'Automated repetitive tasks with Python and Bash; monitored systems and resolved incidents'] },
+];
+$('#tl').innerHTML = jobs.map((j, i) => `<li><span class="when">${j.d}</span><h3>${j.r}</h3><p class="org">${j.o}</p><details${i < 1 ? ' open' : ''}><summary>${j.b.length} highlights</summary><ul>${j.b.map(x => `<li>${x}</li>`).join('')}</ul></details></li>`).join('');
+
+/* time zones */
+const zones = [['India (me)', 'Asia/Kolkata'], ['San Francisco', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['Dubai', 'Asia/Dubai'], ['Singapore', 'Asia/Singapore'], ['Sydney', 'Australia/Sydney']];
+function offMin(tz, d) { const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).reduce((a, x) => (a[x.type] = x.value, a), {}); return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes())) / 60000; }
+function drawZones() {
+  const d = new Date();
+  const fmt = (tz, o) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o }).format(d);
+  $('#meT').textContent = fmt('Asia/Kolkata', { hour: '2-digit', minute: '2-digit' });
+  $('#meD').textContent = fmt('Asia/Kolkata', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#cities').innerHTML = zones.map(([n, tz]) => {
+    const o = offMin(tz, d), m = ((d.getUTCHours() * 60 + d.getUTCMinutes() + o) % 1440 + 1440) % 1440, h = m / 60;
+    const ph = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
+    const mine = tz === 'Asia/Kolkata';
+    const [cls, txt] = h >= 9 && h < 18 ? ['live', mine ? 'Core hours' : 'Workday · live overlap'] : h >= 18 && h < 23 ? ['async', mine ? 'Evening · still online' : 'Evening · async handover'] : ['oncall', mine ? 'Night · on call' : 'Night · on-call cover'];
+    const off = `UTC${o < 0 ? '−' : '+'}${Math.floor(Math.abs(o) / 60)}${Math.abs(o) % 60 ? ':' + String(Math.abs(o) % 60).padStart(2, '0') : ''}`;
+    return `<div class="city${mine ? ' mine' : ''}" data-ph="${ph}"><div class="top"><span class="nm">${n}</span><span class="orb" aria-hidden="true"></span></div><div class="clk">${fmt(tz, { hour: '2-digit', minute: '2-digit' })}</div><div class="dt">${fmt(tz, { weekday: 'short' })} · ${off}</div><div class="day" title="Their 09:00–18:00 workday"><i></i><u style="left:${m / 14.4}%"></u></div><span class="pill ${cls}">${txt}</span></div>`;
+  }).join('');
+}
+drawZones(); setInterval(drawZones, 15000);
+
+/* ===== Upwork reviews (verbatim from the public profile) ===== */
+const UPWORK = 'https://www.upwork.com/freelancers/saurabhpanth';
+const reviews = [
+  { t: 'Generating VMs compatible with new server hardware and backing up on Google Drive', d: 'Sep – Nov 2026', c: 'Virtualization', q: 'Our server datacenter upgraded its hardware to more recent hardware since the old hardware had reached end of support. This meant that our two VMs needed to be backed up. As it happened due to the new hardware, the VMs would not work with the new hardware. The VMs had to be converted to a form that would work with the new hardware and configured for new IP addresses provided by the data center, which also meant updating our software with the new IP addresses. It was a complex job that required almost 15 hours of work. Panth did it admirably.', e: ['Committed to Quality', 'Clear Communicator', 'Accountable for Outcomes'] },
+  { t: 'Setting up CI/CD pipeline using GitHub Actions', d: 'Apr – May 2026', c: 'CI/CD', q: 'Saurabh jee is trustworthy, highly cooperative and supportive. He does work at lowest fees but give 200% more time to the given work. Many a times, he does small works for free without asking for a fee. I highly recommend him if you are looking to hire DevOps expert full time. He is the right guy.', e: ['CI/CD', 'DevOps', 'Automated Deployment Pipeline'] },
+  { t: 'Need help with SSL issues', d: 'Mar 2026', c: 'SSL & web', q: 'Saurabh had experience with SSL certification but not on Windows server. Therefore, it took him some time to figure out how to make the certifications work on IIS on Windows, but he persevered till he made it work. While doing so, he pointed out which parts of the code need to be changed as well. I was impressed by his troubleshooting skills. Eventually, our website transitioned from http to https successfully and now looks professional enough for an international audience.', e: ['Committed to Quality', 'Solution Oriented', 'Detail Oriented', 'Professional'] },
+  { t: 'Install a Windows 2022 Server on our host system', d: 'Jul 2026', c: 'Servers', q: 'I always depend on Saurabh for SysAd work and he completes it on time and satisfactorily.', e: ['Reliable', 'Solution Oriented', 'Clear Communicator', 'Accountable for Outcomes'] },
+  { t: 'Migrate to a new vendor for email server', d: 'Apr 2026', c: 'Servers', q: 'Saurabh is my go-to person for system ad problems. He is wonderful to work with, very responsive and reliable. I wish him the very best in life - with his great sense of values.', e: ['Reliable', 'Solution Oriented', 'Clear Communicator', 'Detail Oriented'] },
+  { t: 'Fixing full drive on host server', d: 'Apr 2026', c: 'Virtualization', q: 'Our host drive with 2 Virtual Machines had run out of space. Identifying the specific folders and files associated with one of the 2 VMs was the biggest obstacle and then redefining the problem VM. Saurabh eventually managed it and saved the day after several anxious moments.', e: ['Solution Oriented', 'Clear Communicator'] },
+  { t: 'Backing up our virtual machine', d: 'Jun 2026', c: 'Virtualization', q: 'I always run into issues when I try to back up a VM after exporting it. This time I was getting an error while exporting. Saurabh used PowerShell to export the VM and then zip it to save it in my Google Drive. I needed a SysAd person to help we with such issues and Saurabh has helped me address this need.', e: ['Committed to Quality', 'Solution Oriented', 'Clear Communicator', 'Accountable for Outcomes'] },
+  { t: 'Backing up VMs to prepare for server migration', d: 'Sep 2026', c: 'Virtualization', q: 'My datacenter is replacing the old computer on which our VMs were hosted. Saurabh helped export the server and upload them to our Google Drive. The task was completed successfully.', e: ['Solution Oriented', 'Clear Communicator', 'Detail Oriented'] },
+];
+const traits = [['Clear Communicator', 7], ['Solution Oriented', 6], ['Accountable for Outcomes', 3], ['Committed to Quality', 3], ['Detail Oriented', 3], ['Reliable', 2]];
+$('#traits').innerHTML = traits.map(([n, v]) => `<div class="tr"><span>${n}</span><div class="m"><i data-w="${v / 8 * 100}"></i></div><span>${v}</span></div>`).join('');
+const tio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.querySelectorAll('i[data-w]').forEach(i => i.style.width = i.dataset.w + '%'); tio.disconnect(); } }), { threshold: .3 });
+tio.observe($('#traits'));
+let rf = 'All';
+const cats = ['All', ...new Set(reviews.map(r => r.c))];
+$('#revf').innerHTML = cats.map(c => `<button class="fbtn${c === 'All' ? ' on' : ''}" data-c="${c}">${c}${c === 'All' ? ' · ' + reviews.length : ''}</button>`).join('');
+const revs = $('#revs');
+function drawRevs() {
+  revs.innerHTML = reviews.filter(r => rf === 'All' || r.c === rf).map(r => `<article class="panel rev">
+    <div class="top"><span class="st" aria-label="5 out of 5">★★★★★</span><span class="dt">${r.d}</span></div>
+    <h3>${r.t}</h3>
+    <blockquote class="${r.q.length > 230 ? 'clamp' : ''}">“${r.q}”</blockquote>
+    ${r.q.length > 230 ? '<button class="more">Read full review</button>' : ''}
+    <div class="end">${r.e.map(x => `<span>${x}</span>`).join('')}</div>
+    <span class="src">Verified Upwork client · fixed-price job</span>
+  </article>`).join('');
+  revs.scrollTo({ left: 0 });
+}
+drawRevs();
+$('#revf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rf = b.dataset.c; document.querySelectorAll('#revf .fbtn').forEach(x => x.classList.toggle('on', x === b)); drawRevs(); });
+revs.addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const q = b.previousElementSibling; const shut = q.classList.toggle('clamp'); b.textContent = shut ? 'Read full review' : 'Show less'; });
+const revStep = d => { const card = revs.querySelector('.rev'); revs.scrollBy({ left: d * ((card ? card.offsetWidth : 400) + 16), behavior: reduce ? 'auto' : 'smooth' }); };
+$('#revPrev').addEventListener('click', () => revStep(-1)); $('#revNext').addEventListener('click', () => revStep(1));
+revs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { revStep(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { revStep(-1); e.preventDefault(); } });
+const revAuto = setInterval(() => { if (document.hidden || reduce) return; const atEnd = revs.scrollLeft + revs.clientWidth >= revs.scrollWidth - 8; atEnd ? revs.scrollTo({ left: 0, behavior: 'smooth' }) : revStep(1); }, 6000);
+['pointerenter', 'focusin', 'touchstart'].forEach(ev => revs.addEventListener(ev, () => clearInterval(revAuto), { passive: true }));
+
+/* terminal */
+const out = $('#tout'), inp = $('#tinp');
+const line = (txt, cls) => { const s = document.createElement('div'); if (cls) s.className = cls; s.textContent = txt; out.appendChild(s); out.scrollTop = out.scrollHeight; };
+const cmds = {
+  help: () => 'Commands: whoami · skills · projects · experience · certs · impact · upwork · contact · terraform plan · kubectl get pods · sudo hire-me · clear',
+  whoami: () => 'Saurabh Panth — Sr DevOps Engineer, AWS Cloud\nGurugram, India · open to remote / global roles · available immediately',
+  skills: () => Object.entries(skills).slice(0, 7).map(([g, l]) => `${g.padEnd(28)} ${l.slice(0, 6).join(', ')}`).join('\n'),
+  projects: () => projects.map((p, i) => `[${i + 1}] ${p.t}\n    ${p.f.join(' → ')}`).join('\n'),
+  experience: () => jobs.map(j => `${j.d.padEnd(22)} ${j.r} @ ${j.o.split(',')[0]}`).join('\n'),
+  certs: () => '✓ AWS Certified Solutions Architect – Associate (2026)\n✓ AWS Certified Cloud Practitioner (2023)\n★ Star Performer Award, AerinTech (2023)',
+  impact: () => '▲ 35% faster deployments\n▼ 40% less manual release effort\n▲ 30% better build stability',
+  upwork: () => '★★★★★ 5.0 · 8 of 8 rated jobs · Rising Talent\n"I always depend on Saurabh for SysAd work and he completes it on time and satisfactorily."\n→ ' + UPWORK,
+  contact: () => 'email    saurabh.panth@opsnextechnologies.com\nphone    +91 82642 45749\nlinkedin linkedin.com/in/saurabhpanth',
+  'terraform plan': () => 'Refreshing state...\n\nPlan: 1 to add, 0 to change, 0 to destroy.\n  + resource "career" "next_role" {\n      + engineer = "saurabh-panth"\n      + mode     = "remote"\n      + start    = "immediately"\n    }',
+  'kubectl get pods': () => 'NAME                 READY   STATUS    RESTARTS\nci-cd-pipelines      1/1     Running   0\nterraform-modules    1/1     Running   0\ndevsecops-gates      1/1     Running   0\nobservability        1/1     Running   0',
+  'sudo hire-me': () => { setTimeout(() => location.hash = 'contact', 900); return '[sudo] permission granted ✓\nOpening contact…'; },
+};
+function exec(c) {
+  c = c.trim().replace(/\s+/g, ' ').toLowerCase(); if (!c) return;
+  line('$ ' + c, 'p');
+  if (c === 'clear') { out.textContent = ''; return; }
+  const f = cmds[c]; line(f ? f() : `command not found: ${c} — try "help"`, f ? '' : 'm');
+}
+$('#chips').innerHTML = ['whoami', 'projects', 'upwork', 'terraform plan', 'sudo hire-me'].map(c => `<button type="button">${c}</button>`).join('');
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) exec(b.textContent); });
+$('#tform').addEventListener('submit', e => { e.preventDefault(); exec(inp.value); inp.value = ''; });
+line('Last login: ' + new Date().toDateString() + ' from ap-south-1', 'm');
+exec('whoami'); line('Type "help" or tap a command below.', 'g');
+
+/* copy + contact */
+async function copy(txt, btn) { try { await navigator.clipboard.writeText(txt); const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = o, 1500); } catch { btn.textContent = 'Select & copy'; } }
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b)));
+const ME = 'saurabh.panth@opsnextechnologies.com', WA = '917814642611';
+const cf = $('#cform'), note = $('#cnote');
+$('#cm').addEventListener('input', e => $('#cc').textContent = e.target.value.length);
+cf.addEventListener('submit', e => e.preventDefault());
+cf.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => {
+  const n = $('#cn').value.trim(), em = $('#ce').value.trim(), m = $('#cm').value.trim();
+  const bad = [[!n, '#cn', 'Add your name'], [!$('#ce').checkValidity() || !em, '#ce', 'Add a valid email'], [!m, '#cm', 'Write a short message']].find(x => x[0]);
+  if (bad) { note.style.color = '#ffc46b'; note.textContent = bad[2] + ' first.'; $(bad[1]).focus(); return; }
+  const topic = cf.querySelector('[name=topic]:checked').value;
+  const subj = `${topic} — from ${n}`, body = `Hi Saurabh,\n\n${m}\n\n— ${n}\n${em}`;
+  const q = encodeURIComponent, via = b.dataset.via;
+  note.style.color = '';
+  if (via === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${ME}&su=${q(subj)}&body=${q(body)}`, '_blank', 'noopener');
+  else if (via === 'outlook') window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${ME}&subject=${q(subj)}&body=${q(body)}`, '_blank', 'noopener');
+  else if (via === 'whatsapp') window.open(`https://wa.me/${WA}?text=${q(`*${subj}*\n\n${m}\n\n— ${n} (${em})`)}`, '_blank', 'noopener');
+  else if (via === 'mail') location.href = `mailto:${ME}?subject=${q(subj)}&body=${q(body)}`;
+  else return navigator.clipboard.writeText(`To: ${ME}\nSubject: ${subj}\n\n${body}`).then(() => note.textContent = `✓ Copied. Paste it into an email to ${ME}.`, () => note.textContent = `Couldn't copy. Email ${ME} directly.`);
+  note.textContent = `✓ Draft opened. Just hit send.`;
+}));
+
+/* active nav */
+const navLinks = [...document.querySelectorAll('#links a')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+
+/* command palette */
+const items = [['Impact', 'impact'], ['Featured projects', 'work'], ['Skills & toolbox', 'skills'], ['Experience', 'experience'], ['Certifications & awards', 'certs'], ['Client reviews (Upwork)', 'reviews'], ['Remote / time zones', 'remote'], ['Contact', 'contact'], ['Run the pipeline', 'run'], ['Back to top', 'top']];
+const pal = $('#pal'), pin = $('#palIn'), plist = $('#palList'); let sel = 0, shown = items;
+function drawPal() { const q = pin.value.toLowerCase(); shown = items.filter(i => i[0].toLowerCase().includes(q)); sel = Math.min(sel, Math.max(shown.length - 1, 0)); plist.innerHTML = shown.map((i, k) => `<li class="${k === sel ? 'sel' : ''}" data-k="${k}">${i[0]}<kbd>↵</kbd></li>`).join('') || '<li>No match</li>'; }
+function openPal() { pal.classList.add('open'); pin.value = ''; sel = 0; drawPal(); pin.focus(); }
+function closePal() { pal.classList.remove('open'); }
+function go(i) { if (!i) return; closePal(); if (i[1] === 'run') { location.hash = 'top'; runPipe(); } else location.hash = i[1]; }
+$('#palBtn').addEventListener('click', openPal);
+pin.addEventListener('input', () => { sel = 0; drawPal(); });
+plist.addEventListener('click', e => { const l = e.target.closest('li[data-k]'); if (l) go(shown[+l.dataset.k]); });
+pal.addEventListener('click', e => { if (e.target === pal) closePal(); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); return; }
+  if (!pal.classList.contains('open')) return;
+  if (e.key === 'Escape') closePal();
+  else if (e.key === 'ArrowDown') { sel = (sel + 1) % Math.max(shown.length, 1); drawPal(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { sel = (sel - 1 + shown.length) % Math.max(shown.length, 1); drawPal(); e.preventDefault(); }
+  else if (e.key === 'Enter') go(shown[sel]);
+});
+
+/* ===== 3D background: a live AWS + EKS + DevSecOps platform (Three.js) ===== */
+const cv = $('#bg');
+const hasGL = (() => { try { const t = document.createElement('canvas'); return !!window.THREE && !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) { return false; } })();
+if (hasGL) {
+  const T = THREE, C = { bg: 0x090b16, edge: 0x4cc9f0, compute: 0x7f8bff, data: 0x4fd18b, ci: 0xb48cff, sec: 0xf5b544, obs: 0xff8a4c, bad: 0xff5c7a, tf: 0x9b6bff };
+  const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setClearColor(C.bg);
+  const scene = new T.Scene(); scene.fog = new T.Fog(C.bg, 26, 70);
+  const camera = new T.PerspectiveCamera(42, 1, .1, 200);
+  const world = new T.Group(); scene.add(world);
+  scene.add(new T.AmbientLight(0x8890ff, .55));
+  const dl = new T.DirectionalLight(0xffffff, .7); dl.position.set(-8, 20, 12); scene.add(dl);
+  const pl = new T.PointLight(0x7f8bff, 1.2, 40); pl.position.set(4, 8, 2); scene.add(pl);
+
+  // floor grid + dust
+  const grid = new T.GridHelper(140, 70, 0x2b3170, 0x161a3a); grid.material.transparent = true; grid.material.opacity = .55; world.add(grid);
+  const dustG = new T.BufferGeometry(), dn = 500, dp = new Float32Array(dn * 3);
+  for (let i = 0; i < dn; i++) { dp[i * 3] = (Math.random() - .5) * 80; dp[i * 3 + 1] = Math.random() * 18; dp[i * 3 + 2] = (Math.random() - .5) * 60; }
+  dustG.setAttribute('position', new T.BufferAttribute(dp, 3));
+  const dust = new T.Points(dustG, new T.PointsMaterial({ color: 0x7f8bff, size: .07, transparent: true, opacity: .5 })); world.add(dust);
+
+  // textures
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
+  const redraws = [];
+  function label(title, sub, col) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 160; const g = c.getContext('2d');
+    const draw = (t, s) => { g.clearRect(0, 0, 512, 160); g.textAlign = 'center'; g.fillStyle = '#eef0ff'; g.font = '600 52px Inter, sans-serif'; g.fillText(t, 256, 70); if (s) { g.fillStyle = col; g.font = '500 32px "JetBrains Mono", monospace'; g.fillText(s, 256, 122); } tex.needsUpdate = true; };
+    const tex = new T.CanvasTexture(c); tex.minFilter = T.LinearFilter;
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); sp.scale.set(3.4, 1.06, 1); draw(title, sub); sp.userData.draw = draw; redraws.push(() => draw(title, sub)); return sp;
+  }
+  const hex = n => '#' + n.toString(16).padStart(6, '0');
+
+  // nodes
+  const N = {};
+  function node(k, x, z, col, title, sub, w = 1.7, d = 1.2, h = .75) {
+    const g = new T.Group(); g.position.set(x, 0, z);
+    const mat = new T.MeshStandardMaterial({ color: new T.Color(col).multiplyScalar(.25), emissive: col, emissiveIntensity: .35, metalness: .35, roughness: .35, transparent: true, opacity: .93 });
+    const box = new T.Mesh(new T.BoxGeometry(w, h, d), mat); box.position.y = h / 2 + .25; g.add(box);
+    const edges = new T.LineSegments(new T.EdgesGeometry(box.geometry), new T.LineBasicMaterial({ color: col, transparent: true, opacity: .9 })); box.add(edges);
+    const halo = new T.Mesh(new T.PlaneGeometry(w * 3.2, d * 3.2), new T.MeshBasicMaterial({ map: glowTex, color: col, transparent: true, opacity: .35, blending: T.AdditiveBlending, depthWrite: false }));
+    halo.rotation.x = -Math.PI / 2; halo.position.y = .02; g.add(halo);
+    const lb = label(title, sub, hex(col)); lb.position.y = h + 1.45; g.add(lb);
+    world.add(g); return N[k] = { g, box, mat, halo, lb, col, h, pulse: 0, ph: Math.random() * 6, flash: null, base: .35 };
+  }
+  node('users', -17, 1, 0xc9ceff, 'Users', 'global traffic');
+  node('r53', -12.5, 1, C.edge, 'Route 53', 'DNS');
+  node('cf', -8, 1, C.edge, 'CloudFront', 'CDN · ACM TLS');
+  node('s3', -8, 6, C.data, 'Amazon S3', 'static assets');
+  node('alb', -3.5, 1, C.edge, 'ALB + Ingress', 'NGINX · cert-manager');
+  node('rds', 10.5, 3.5, C.data, 'Amazon RDS', 'Multi-AZ');
+  node('lambda', 10.5, -2.5, C.compute, 'Lambda', 'API Gateway');
+  node('gitlab', -15, -9, C.ci, 'GitLab CI', 'merge request');
+  node('gate', -9.5, -9, C.sec, 'Security gates', 'Gitleaks · Sonar · Trivy', 2.2, 1.4);
+  node('ecr', -4, -9, C.ci, 'Amazon ECR', 'image + SBOM');
+  node('argo', 1.5, -9, C.ci, 'ArgoCD', 'GitOps sync');
+  node('tf', -16, -2.5, C.tf, 'Terraform', 'terragrunt apply');
+  node('prom', 10.5, -8.5, C.obs, 'Prometheus', 'metrics · alerts');
+  node('graf', 16, -8.5, C.obs, 'Grafana', 'dashboards · on-call');
+
+  // EKS cluster platform with HPA pods
+  const eks = new T.Group(); eks.position.set(3, 0, 1); world.add(eks);
+  const plate = new T.Mesh(new T.BoxGeometry(7.2, .18, 5.2), new T.MeshStandardMaterial({ color: 0x141a44, emissive: C.compute, emissiveIntensity: .12, transparent: true, opacity: .85 }));
+  plate.position.y = .1; eks.add(plate);
+  const plateEdge = new T.LineSegments(new T.EdgesGeometry(plate.geometry), new T.LineBasicMaterial({ color: C.compute })); plateEdge.position.copy(plate.position); eks.add(plateEdge);
+  const eHalo = new T.Mesh(new T.PlaneGeometry(14, 10), new T.MeshBasicMaterial({ map: glowTex, color: C.compute, transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false }));
+  eHalo.rotation.x = -Math.PI / 2; eHalo.position.y = .01; eks.add(eHalo);
+  const eLb = label('Amazon EKS', 'HPA · pods 3', '#7f8bff'); eLb.position.set(0, 2.9, -1.6); eLb.scale.set(4, 1.25, 1); eks.add(eLb);
+  const pods = [];
+  for (let i = 0; i < 12; i++) {
+    const m = new T.Mesh(new T.BoxGeometry(.9, .9, .9), new T.MeshStandardMaterial({ color: 0x1d2470, emissive: C.compute, emissiveIntensity: .5, metalness: .3, roughness: .3 }));
+    m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({ color: 0xaab2ff })));
+    m.position.set(-2.4 + (i % 4) * 1.6, .7, -1.4 + Math.floor(i / 4) * 1.4); m.scale.setScalar(.001); eks.add(m);
+    pods.push({ m, s: 0, flash: 0 });
+  }
+  N.eks = { g: eks, box: plate, mat: plate.material, pulse: 0, base: .12, col: C.compute, h: .2, halo: eHalo };
+
+  // Grafana live panel
+  const gc = document.createElement('canvas'); gc.width = 512; gc.height = 280; const gx = gc.getContext('2d'); const gTex = new T.CanvasTexture(gc);
+  const panel = new T.Mesh(new T.PlaneGeometry(5, 2.75), new T.MeshBasicMaterial({ map: gTex, transparent: true, side: T.DoubleSide, depthWrite: false }));
+  panel.position.set(16, 4.6, -8.5); world.add(panel);
+  const series = Array(60).fill(0), podSeries = Array(60).fill(3);
+  function drawPanel() {
+    gx.clearRect(0, 0, 512, 280); gx.fillStyle = 'rgba(14,17,40,.92)'; gx.strokeStyle = '#ff8a4c'; gx.lineWidth = 3;
+    gx.beginPath(); gx.roundRect ? gx.roundRect(4, 4, 504, 272, 18) : gx.rect(4, 4, 504, 272); gx.fill(); gx.stroke();
+    gx.fillStyle = '#eef0ff'; gx.font = '600 26px Inter, sans-serif'; gx.textAlign = 'left'; gx.fillText('Requests / s', 24, 44);
+    gx.fillStyle = '#4fd18b'; gx.font = '500 22px "JetBrains Mono", monospace'; gx.textAlign = 'right'; gx.fillText(series[59].toFixed(1) + ' rps · ' + Math.round(podSeries[59]) + ' pods', 490, 44);
+    const mx = Math.max(6, ...series), px = i => 24 + i * (464 / 59), py = v => 250 - v / mx * 170;
+    gx.strokeStyle = 'rgba(127,139,255,.18)'; gx.lineWidth = 1; for (let k = 0; k < 4; k++) { gx.beginPath(); gx.moveTo(24, 80 + k * 56); gx.lineTo(488, 80 + k * 56); gx.stroke(); }
+    const grad = gx.createLinearGradient(0, 80, 0, 250); grad.addColorStop(0, 'rgba(255,138,76,.45)'); grad.addColorStop(1, 'rgba(255,138,76,0)');
+    gx.beginPath(); series.forEach((v, i) => i ? gx.lineTo(px(i), py(v)) : gx.moveTo(px(i), py(v))); gx.lineTo(488, 250); gx.lineTo(24, 250); gx.fillStyle = grad; gx.fill();
+    gx.beginPath(); series.forEach((v, i) => i ? gx.lineTo(px(i), py(v)) : gx.moveTo(px(i), py(v))); gx.strokeStyle = '#ff8a4c'; gx.lineWidth = 3; gx.stroke();
+    gx.beginPath(); podSeries.forEach((v, i) => { const y = 250 - v / 12 * 170; i ? gx.lineTo(px(i), y) : gx.moveTo(px(i), y); }); gx.strokeStyle = '#7f8bff'; gx.setLineDash([8, 6]); gx.lineWidth = 2; gx.stroke(); gx.setLineDash([]);
+    gTex.needsUpdate = true;
+  }
+
+  // routes
+  const P = k => { const n = N[k]; return new T.Vector3(n.g.position.x, (n.h || .5) * .6 + .3, n.g.position.z); };
+  function route(keys, col) {
+    const cp = new T.CurvePath();
+    for (let i = 0; i < keys.length - 1; i++) { const a = P(keys[i]), b = P(keys[i + 1]), m = a.clone().lerp(b, .5); m.y += 1 + a.distanceTo(b) * .08; cp.add(new T.QuadraticBezierCurve3(a, m, b)); }
+    const line = new T.Line(new T.BufferGeometry().setFromPoints(cp.getSpacedPoints(160)), new T.LineDashedMaterial({ color: col, dashSize: .35, gapSize: .25, transparent: true, opacity: .45 }));
+    line.computeLineDistances(); world.add(line);
+    const L = cp.getCurveLengths(), tot = L[L.length - 1];
+    return { cp, keys, col, stops: L.map(l => l / tot), len: tot };
+  }
+  const R = {
+    req: route(['users', 'r53', 'cf', 'alb', 'eks', 'rds'], C.edge),
+    api: route(['eks', 'lambda'], C.compute),
+    stat: route(['cf', 's3'], C.data),
+    dep: route(['gitlab', 'gate', 'ecr', 'argo', 'eks'], C.ci),
+    tel: route(['eks', 'prom', 'graf'], C.obs),
+    tfa: route(['tf', 'alb'], C.tf),
+  };
+
+  // packets
+  const pkGeo = new T.SphereGeometry(.13, 12, 12), packets = [];
+  function spawn(r, opt = {}) {
+    const col = opt.bad ? C.bad : opt.col || r.col;
+    const m = new T.Mesh(pkGeo, new T.MeshBasicMaterial({ color: col }));
+    const gl = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: col, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); gl.scale.setScalar(opt.big ? 1.6 : 1); m.add(gl);
+    if (opt.big) m.scale.setScalar(1.6);
+    world.add(m); packets.push({ m, r, t: 0, v: (opt.speed || 4.5) / r.len, seg: 0, bad: !!opt.bad, kind: opt.kind, life: 1 });
+  }
+  function arrive(k, p) {
+    const n = N[k]; if (!n) return; n.pulse = 1;
+    if (k === 'gate') n.flash = p.bad ? C.bad : C.data;
+    if (k === 'eks' && p.kind === 'deploy') { pods.forEach((q, i) => setTimeout(() => q.flash = 1, i * 90)); logEvent('argocd sync → rolling update'); }
+    if (k === 'eks' && p.kind === 'req') hits++;
+    if (k === 'alb' && p.kind === 'tf') ring();
+  }
+
+  // terraform apply ring
+  const rings = [];
+  function ring() {
+    const m = new T.Mesh(new T.RingGeometry(.9, 1.15, 96), new T.MeshBasicMaterial({ color: C.tf, transparent: true, opacity: .8, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(N.tf.g.position.x, .05, N.tf.g.position.z); world.add(m); rings.push({ m, s: 1 });
+  }
+
+  // HUD log
+  const hud = $('#hudlog');
+  function logEvent(s) { if (!hud) return; const d = document.createElement('div'); d.textContent = s; hud.prepend(d); while (hud.children.length > 4) hud.lastChild.remove(); }
+
+  // simulation state
+  let hits = 0, rate = 2, podsTarget = 3, podsCur = 3, accReq = 0, last = performance.now(), sampleT = 0, nextDeploy = 2.5, nextTf = 6, nextTel = 0, time = 0;
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+  function size() {
+    const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w < 700 ? 60 : 42; camera.updateProjectionMatrix();
+  }
+  size(); addEventListener('resize', size);
+
+  function step(dt) {
+    time += dt;
+    // traffic pattern with spikes → HPA
+    rate = 2.2 + 1.6 * Math.sin(time * .25) + (Math.sin(time * .9) > .92 ? 4 : 0) + Math.max(0, Math.sin(time * .11)) * 3;
+    accReq += rate * dt; while (accReq >= 1) { accReq--; Math.random() < .2 ? spawn(R.stat, { kind: 'static', speed: 5 }) : spawn(R.req, { kind: 'req', speed: 6 + Math.random() * 2 }); if (Math.random() < .25) setTimeout(() => spawn(R.api, { kind: 'api', speed: 4 }), 2600); }
+    if ((nextDeploy -= dt) <= 0) { const bad = Math.random() < .3; spawn(R.dep, { kind: 'deploy', bad, big: true, speed: 4 }); logEvent(bad ? 'pipeline: image scan started…' : 'git push → pipeline started'); nextDeploy = 6 + Math.random() * 4; }
+    if ((nextTf -= dt) <= 0) { spawn(R.tfa, { kind: 'tf', big: true, speed: 5 }); logEvent('terraform apply · 0 drift'); nextTf = 14; }
+    if ((nextTel -= dt) <= 0) { spawn(R.tel, { kind: 'tel', speed: 5 }); nextTel = .7; }
+    if ((sampleT += dt) >= .5) {
+      sampleT = 0; series.push(hits * 2); series.shift(); hits = 0;
+      const want = Math.max(3, Math.min(12, Math.round(rate * 1.5)));
+      if (want !== podsTarget) { logEvent(`hpa: scaled ${podsTarget} → ${want} pods`); podsTarget = want; eLb.userData.draw('Amazon EKS', 'HPA · pods ' + want); }
+      podSeries.push(podsCur); podSeries.shift(); drawPanel();
+    }
+    podsCur += (podsTarget - podsCur) * Math.min(1, dt * 1.5);
+    pods.forEach((q, i) => { const on = i < podsTarget; q.s += ((on ? 1 : 0) - q.s) * Math.min(1, dt * 4); q.m.scale.setScalar(Math.max(.001, q.s)); q.m.position.y = .7 + Math.sin(time * 2 + i) * .05; q.flash *= .93; q.m.material.emissive.setHex(q.flash > .05 ? C.ci : C.compute); q.m.material.emissiveIntensity = .5 + q.flash * 1.2; q.m.rotation.y = q.flash * .6; });
+    // packets
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const p = packets[i];
+      if (p.dying) { p.life -= dt * 2; p.m.scale.setScalar(Math.max(.01, p.life * 1.6)); p.m.position.y += dt; if (p.life <= 0) { world.remove(p.m); packets.splice(i, 1); } continue; }
+      p.t += p.v * dt;
+      while (p.seg < p.r.stops.length && p.t >= p.r.stops[p.seg]) {
+        const k = p.r.keys[p.seg + 1]; arrive(k, p);
+        if (k === 'gate' && p.bad) { p.dying = true; logEvent('✗ trivy: CRITICAL CVE · release blocked'); break; }
+        if (k === 'gate') logEvent('✓ gitleaks · sonarqube · trivy passed');
+        p.seg++;
+      }
+      if (p.dying) continue;
+      if (p.t >= 1) { world.remove(p.m); packets.splice(i, 1); continue; }
+      p.m.position.copy(p.r.cp.getPointAt(p.t));
+    }
+    // nodes
+    Object.values(N).forEach(n => {
+      n.pulse *= .92;
+      if (n.box !== plate) n.box.position.y = n.h / 2 + .25 + Math.sin(time * 1.2 + n.ph) * .08;
+      if (n.flash) { n.mat.emissive.setHex(n.flash); n.flashT = (n.flashT || 0) + dt; if (n.flashT > .8) { n.mat.emissive.setHex(n.col); n.flash = null; n.flashT = 0; } }
+      n.mat.emissiveIntensity = n.base + n.pulse * .9;
+      if (n.halo) n.halo.material.opacity = .28 + n.pulse * .4;
+    });
+    rings.forEach((r, i) => { r.s += dt * 14; r.m.scale.setScalar(r.s); r.m.material.opacity = Math.max(0, .8 - r.s / 40); Object.values(N).forEach(n => { const d = n.g.position.distanceTo(r.m.position); if (Math.abs(d - r.s) < .6) n.pulse = Math.max(n.pulse, .8); }); if (r.s > 34) { world.remove(r.m); rings.splice(i, 1); } });
+    dust.rotation.y += dt * .01;
+  }
+
+  function place() {
+    const w = innerWidth, h = innerHeight, maxS = Math.max(1, document.documentElement.scrollHeight - h), p = Math.min(1, scrollY / maxS), hero = Math.min(1, scrollY / h);
+    mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05;
+    const th = -.42 + p * 2.2 + mouse.sx * .12, rad = (w < 700 ? 38 : 35) - hero * 4, ht = 13.5 + p * 9 - mouse.sy * 2;
+    const tgt = new T.Vector3(0, 1.2, -2);
+    camera.position.set(tgt.x + Math.sin(th) * rad, ht, tgt.z + Math.cos(th) * rad); camera.lookAt(tgt);
+    if (w > 900) { const off = w * .23 * (1 - hero); camera.setViewOffset(w, h, -off, 0, w, h); } else camera.clearViewOffset();
+    panel.lookAt(camera.position);
+    scene.fog.near = 26 + (1 - hero) * 6; renderer.domElement.style.opacity = (1 - hero * .35).toFixed(3);
+  }
+
+  let on = true;
+  function frame(now) {
+    if (!on) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    step(dt); place(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  const go = () => { last = performance.now(); requestAnimationFrame(frame); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    redraws.forEach(f => f()); eLb.userData.draw('Amazon EKS', 'HPA · pods ' + podsTarget);
+    drawPanel();
+    if (reduce) { for (let i = 0; i < 240; i++) step(1 / 30); place(); renderer.render(scene, camera); addEventListener('scroll', () => { place(); renderer.render(scene, camera); }, { passive: true }); }
+    else { go(); document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) go(); }); }
+  });
+} else { cv.style.background = 'radial-gradient(60% 60% at 75% 20%, #1b2050, #090b16)'; }
+
+/* ===== live ops ticker ===== */
+const ops = ['<b>✓</b> gitlab-ci: pipeline #4821 passed', '<b>✓</b> terraform plan: no drift detected', '<b>✓</b> argocd: app synced · healthy', '<b>✓</b> trivy: 0 critical vulnerabilities', '<b>✓</b> gitleaks: no secrets found', '<b>✓</b> sonarqube: quality gate passed', '<b>✓</b> kubectl rollout status: successfully rolled out', '<b>✓</b> hpa: scaled 3 → 6 replicas', '<b>✓</b> cert-manager: certificate renewed', '<b>✓</b> grafana: all alerts resolved', '<b>✓</b> owasp zap: baseline scan clean', '<b>✓</b> sbom: generated and attached'];
+$('#tk').innerHTML = ops.concat(ops).map(s => `<span>${s}</span>`).join('');
+
+/* ===== count-up stats + reveal on scroll ===== */
+function countUp(el) { const to = +el.dataset.to, suf = el.dataset.suf || '', t0 = performance.now(); const step = t => { const k = Math.min((t - t0) / 1200, 1), e = 1 - (1 - k) ** 3; el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+document.querySelectorAll('.stat,.proj,.sgrid .panel,.tl>li,.cert').forEach(el => el.classList.add('reveal'));
+const rio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); const n = en.target.querySelector('[data-to]'); if (n && !reduce) countUp(n); rio.unobserve(en.target); }), { threshold: .15 });
+const watchReveal = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => rio.observe(el));
+watchReveal(); new MutationObserver(watchReveal).observe($('#sgrid'), { childList: true });
+
+/* ===== pipeline auto-runs while visible ===== */
+let pipeVisible = false;
+const pio = new IntersectionObserver(es => { pipeVisible = es[0].isIntersecting; }, { threshold: .3 }); pio.observe(pipe);
+setTimeout(() => runPipe(), 900);
+setInterval(() => { if (pipeVisible && !running && !document.hidden) runPipe(); }, 11000);
+}
+</script>
+</body>
+</html>
